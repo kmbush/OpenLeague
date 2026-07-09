@@ -300,25 +300,35 @@ vite.config.ts
 
 ## Deploy
 
-It's a plain static site — `npm run build:real` bakes `/data` into `dist/`, which you can serve from any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages, S3, …).
+It's a plain static site: `npm run build:real` bakes `/data` into `dist/`, uploaded to **AWS S3 + CloudFront**. The infrastructure is defined as Terraform in [`infra/`](infra/), and there is **no CI/CD yet** — you build and deploy **manually from your machine** (see [Roadmap](#roadmap)).
 
-There is **no CI/CD yet**. Deploys are built and pushed **manually from the maintainer's machine** (see [Roadmap](#roadmap)). The current target is **AWS S3 + CloudFront**.
+### One-time setup (do once)
 
-### Manual deploy to AWS S3 + CloudFront
+1. **AWS credentials** configured locally (`aws configure` or an SSO profile) with rights to create S3 + CloudFront, and **Terraform** installed.
+2. **Provision the infrastructure:**
+   ```bash
+   cd infra
+   cp terraform.tfvars.example terraform.tfvars   # optional — defaults work (region us-west-2)
+   terraform init && terraform apply
+   ```
+   This creates the **private S3 bucket + CloudFront** distribution, already wired with OAC (bucket stays private) and the SPA 403/404 → `/index.html` fallback — you don't configure those by hand. First CloudFront rollout takes ~5–15 min. Your site URL is `terraform output -raw site_url`. (Custom domain? Set `domain_name`/`hosted_zone_id` in `terraform.tfvars` — see [`infra/README.md`](infra/README.md).)
+3. **Add your data + logo:** populate `/data` (see [Starting your own league](#starting-your-own-league)); drop your logo in `public/assets/` and set `logo_url` in `data/league.json`.
 
-```bash
-npm run build:real                                        # bakes /data into dist/
-aws s3 sync dist/ s3://YOUR_BUCKET/ --delete              # upload, prune stale files
-aws cloudfront create-invalidation \
-  --distribution-id YOUR_DIST_ID --paths '/*'             # bust the CDN cache
-```
+### Routine deploy (every update)
 
-One-time AWS setup:
+1. **Edit your data locally:** `VITE_USE_REAL_DATA=true npm run dev` → edit at `/admin` (or hand-edit `/data`).
+2. **Back it up:** `cd data && git commit -am "..." && git push` (your private data repo).
+3. **Deploy:**
+   ```bash
+   npm run deploy
+   ```
+   That's it. `npm run deploy` ([`scripts/deploy.sh`](scripts/deploy.sh)) runs `build:real` → `aws s3 sync dist/ --delete` → CloudFront invalidation, reading the bucket and distribution id from Terraform outputs. Live in a minute or two.
 
-- **Keep the S3 bucket private.** Serve it through CloudFront using an **Origin Access Control (OAC)** — don't enable public S3 website hosting.
-- **SPA fallback.** The site uses client-side routing (`BrowserRouter`), so add CloudFront **custom error responses** mapping **403 → `/index.html`** and **404 → `/index.html`**, each with **response code 200**. Without this, a hard refresh on `/roster` will 404.
+Notes:
 
-Any other static host works too — just configure the equivalent `index.html` fallback for unknown routes.
+- **Deploying is independent of pushing the public repo.** `npm run deploy` builds from your local `/data` and uploads to S3; pushing the open-source code to GitHub is a separate, optional step.
+- `build:real` uses your **real** `/data` (not the sample), so `/data` must be populated or the build fails on the missing JSON.
+- To tear it all down: `cd infra && terraform destroy`.
 
 ## Roadmap
 
