@@ -1,5 +1,5 @@
 import { PageHeader } from '@/components/Card'
-import type { Manager, Season } from '@/lib/types'
+import type { Manager, Season, SeasonBonus } from '@/lib/types'
 import { useEntity, useReadEntity, type Adapter } from './useEntity'
 import { Field, LoadGate, SaveBar, numValue, parseNum } from './components'
 import {
@@ -18,10 +18,16 @@ const SEASON_ADAPTER: Adapter<Season[], EditableSeason[]> = {
       payouts: fromPayoutRecord(payout_structure),
     })),
   toWire: (drafts) =>
-    drafts.map(({ payouts, ...rest }) => ({
-      ...rest,
-      payout_structure: toPayoutRecord(payouts),
-    })),
+    drafts.map(({ payouts, bonuses, ...rest }) => {
+      const season: Season = { ...rest, payout_structure: toPayoutRecord(payouts) }
+      // Only persist bonuses when there are some — keeps clean seasons clean.
+      if (bonuses && bonuses.length > 0) season.bonuses = bonuses
+      return season
+    }),
+}
+
+function newBonusId(): string {
+  return `bonus_${Math.random().toString(36).slice(2, 8)}`
 }
 
 function blankSeason(): EditableSeason {
@@ -30,6 +36,7 @@ function blankSeason(): EditableSeason {
     platform: '',
     buy_in: NaN,
     payouts: [{ pos: '1', amt: NaN }],
+    bonuses: [],
     champion_manager_id: '',
     last_place_manager_id: '',
   }
@@ -83,6 +90,16 @@ export default function SeasonsEditor() {
     patch(i, { payouts: [...draft[i].payouts, { pos: '', amt: NaN }] })
   const removePayout = (i: number, j: number) =>
     patch(i, { payouts: draft[i].payouts.filter((_, idx) => idx !== j) })
+
+  const bonusesOf = (i: number): SeasonBonus[] => draft[i].bonuses ?? []
+  const setBonus = (i: number, j: number, p: Partial<SeasonBonus>) =>
+    patch(i, { bonuses: bonusesOf(i).map((b, idx) => (idx === j ? { ...b, ...p } : b)) })
+  const addBonus = (i: number) =>
+    patch(i, {
+      bonuses: [...bonusesOf(i), { id: newBonusId(), label: '', manager_id: '', amount: NaN }],
+    })
+  const removeBonus = (i: number, j: number) =>
+    patch(i, { bonuses: bonusesOf(i).filter((_, idx) => idx !== j) })
 
   return (
     <>
@@ -184,6 +201,52 @@ export default function SeasonsEditor() {
                     onClick={() => addPayout(i)}
                   >
                     + Add position
+                  </button>
+                </div>
+              </Field>
+
+              <Field
+                label="Bonus payouts (high scorer, etc.)"
+                error={e.bonuses}
+                hint="Optional — custom prizes not tied to finish position."
+              >
+                <div className="admin-payouts">
+                  {bonusesOf(i).map((b, j) => (
+                    <div key={b.id} className="admin-bonus-row">
+                      <input
+                        className="admin-input"
+                        placeholder="Label (e.g. High Scorer)"
+                        value={b.label}
+                        onChange={(ev) => setBonus(i, j, { label: ev.target.value })}
+                      />
+                      <ManagerSelect
+                        managers={managers}
+                        value={b.manager_id}
+                        onChange={(id) => setBonus(i, j, { manager_id: id })}
+                      />
+                      <input
+                        className="admin-input admin-input--year"
+                        type="number"
+                        placeholder="$"
+                        value={numValue(b.amount)}
+                        onChange={(ev) => setBonus(i, j, { amount: parseNum(ev.target.value) })}
+                      />
+                      <button
+                        type="button"
+                        className="admin-btn admin-btn--danger admin-btn--sm"
+                        onClick={() => removeBonus(i, j)}
+                        aria-label="Remove bonus"
+                      >
+                        ×
+                      </button>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn--ghost admin-btn--sm"
+                    onClick={() => addBonus(i)}
+                  >
+                    + Add bonus
                   </button>
                 </div>
               </Field>

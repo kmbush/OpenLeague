@@ -61,9 +61,19 @@ export interface PrizePoolPoint {
 
 // --- small helpers ---------------------------------------------------------
 
-/** Sum of all payout values in a season's payout structure. */
-function payoutTotal(season: Season): number {
+/** Sum of a season's finish-position payouts. */
+function finishPayoutTotal(season: Season): number {
   return Object.values(season.payout_structure).reduce((sum, v) => sum + v, 0)
+}
+
+/** Sum of a season's custom bonus payouts (high scorer, etc.). */
+export function bonusTotal(season: Season): number {
+  return (season.bonuses ?? []).reduce((sum, b) => sum + b.amount, 0)
+}
+
+/** Total money paid out in a season: finish payouts + bonuses. */
+function payoutTotal(season: Season): number {
+  return finishPayoutTotal(season) + bonusTotal(season)
 }
 
 /** Latest (highest-year) season, or undefined when there are none. */
@@ -163,6 +173,16 @@ export function managerFinances(data: LeagueData): ManagerFinance[] {
       (winningsByManager.get(r.manager_id) ?? 0) +
         seasonWinnings(season, r.finish_position),
     )
+  }
+
+  // Custom bonuses (high scorer, etc.) count toward the winner's winnings.
+  for (const season of data.seasons) {
+    for (const bonus of season.bonuses ?? []) {
+      winningsByManager.set(
+        bonus.manager_id,
+        (winningsByManager.get(bonus.manager_id) ?? 0) + bonus.amount,
+      )
+    }
   }
 
   const finances = data.managers.map((manager): ManagerFinance => {

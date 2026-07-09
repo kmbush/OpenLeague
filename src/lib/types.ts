@@ -83,11 +83,25 @@ export interface Manager {
  */
 export type PayoutStructure = Record<string, number>
 
+/**
+ * A custom payout not tied to finish position — e.g. weekly high scorer or
+ * year-end high scorer. Awarded to a specific manager for a labeled reason.
+ */
+export interface SeasonBonus {
+  id: string
+  /** Shown on the site, e.g. "High Scorer" or "Year-End High Scorer". */
+  label: string
+  manager_id: string
+  amount: number
+}
+
 export interface Season {
   year: number
   platform: string
   buy_in: number
   payout_structure: PayoutStructure
+  /** Optional custom bonus payouts (high scorer, etc.). */
+  bonuses?: SeasonBonus[]
   champion_manager_id: string
   last_place_manager_id: string
 }

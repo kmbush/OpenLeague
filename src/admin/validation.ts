@@ -205,6 +205,14 @@ export function validateSeasons(
     else if (s.payouts.some((p) => !nonNeg(p.amt)))
       e.payouts = 'Payout amounts must be non-negative numbers.'
 
+    const bonuses = s.bonuses ?? []
+    if (bonuses.some((b) => !filled(b.label)))
+      e.bonuses = 'Bonus labels cannot be blank.'
+    else if (ids && bonuses.some((b) => !b.manager_id || !ids.has(b.manager_id)))
+      e.bonuses = 'Each bonus needs a valid manager.'
+    else if (bonuses.some((b) => !nonNeg(b.amount)))
+      e.bonuses = 'Bonus amounts must be non-negative numbers.'
+
     if (!filled(s.champion_manager_id)) e.champion_manager_id = 'Select a champion.'
     else if (ids && !ids.has(s.champion_manager_id))
       e.champion_manager_id = 'References an unknown manager.'

@@ -198,8 +198,11 @@ An array — one object per season the league has played.
 | `platform` | string | Platform used that year |
 | `buy_in` | number | Dollar buy-in per manager |
 | `payout_structure` | object | Map of finish-position string → dollars, e.g. `{"1":700,"2":200}` |
+| `bonuses` | array (optional) | Custom payouts not tied to finish — high scorer, year-end high scorer, etc. Each: `{ id, label, manager_id, amount }` |
 | `champion_manager_id` | string | Manager id of the winner |
 | `last_place_manager_id` | string | Manager id of the Sacko |
+
+Bonuses count toward the winner's **winnings/P&L**, the season **pool** (History), and the **rake** — so if a bonus isn't covered by the buy-in pool it shows up there. If yours come out of the regular pool, keep the finish payouts + bonuses summing to `buy_in × managers` and the rake stays balanced.
 
 ```json
 [
@@ -208,6 +211,9 @@ An array — one object per season the league has played.
     "platform": "ESPN",
     "buy_in": 40,
     "payout_structure": { "1": 205, "2": 75, "3": 40 },
+    "bonuses": [
+      { "id": "bonus_2014_hs", "label": "High Scorer", "manager_id": "mgr_03", "amount": 40 }
+    ],
     "champion_manager_id": "mgr_03",
     "last_place_manager_id": "mgr_04"
   }

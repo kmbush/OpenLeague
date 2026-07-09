@@ -38,18 +38,23 @@ function ordinal(n: number): string {
   return `${n}${suffix}`
 }
 
-/** Total dollars distributed for a season. */
+/** Total dollars distributed for a season: finish payouts + bonuses. */
 function poolOf(season: Season): number {
-  return Object.values(season.payout_structure).reduce((s, v) => s + v, 0)
+  const finishes = Object.values(season.payout_structure).reduce((s, v) => s + v, 0)
+  const bonuses = (season.bonuses ?? []).reduce((s, b) => s + b.amount, 0)
+  return finishes + bonuses
 }
 
-/** "1st $460 · 2nd $240 · 3rd $70" — positions ascending. */
+/** "1st $460 · 2nd $240 · High Scorer $100" — finishes ascending, then bonuses. */
 function payoutBreakdown(season: Season): string {
-  return Object.entries(season.payout_structure)
+  const finishes = Object.entries(season.payout_structure)
     .map(([pos, amt]) => ({ pos: Number(pos), amt }))
     .sort((a, b) => a.pos - b.pos)
     .map((e) => `${ordinal(e.pos)} $${e.amt.toLocaleString()}`)
-    .join(' · ')
+  const bonuses = (season.bonuses ?? []).map(
+    (b) => `${b.label} $${b.amount.toLocaleString()}`,
+  )
+  return [...finishes, ...bonuses].join(' · ')
 }
 
 /** Platform chip tone: Sleeper reads cyan, everything else neutral. */
