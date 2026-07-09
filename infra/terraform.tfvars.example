@@ -1,0 +1,43 @@
+# Copy this file to terraform.tfvars and edit for your deployment.
+#   cp terraform.tfvars.example terraform.tfvars
+#
+# terraform.tfvars is gitignored — it never lands in the public repo.
+# Every value below is OPTIONAL; the defaults produce a working zero-domain
+# deployment on the default *.cloudfront.net URL.
+
+# Short identifier used in resource names and tags.
+# project_name = "openleague"
+
+# Region for the S3 origin bucket. CloudFront is global and ACM certs are
+# always created in us-east-1 regardless of this value.
+# aws_region = "us-east-1"
+
+# Explicit bucket name. Leave unset to auto-derive a globally-unique name
+# (project_name + random suffix). S3 bucket names are globally unique, so if
+# you set this it must not already be taken.
+# bucket_name = "my-league-site-1234abcd"
+
+# --- Optional custom domain -------------------------------------------------
+# Leave domain_name empty (default) to serve on the CloudFront domain.
+# Set it to enable an ACM cert (auto-created in us-east-1) + CloudFront alias.
+# domain_name = "league.example.com"
+
+# Route53 hosted zone ID for domain_name. If set alongside domain_name, DNS
+# validation records and A/AAAA aliases are created automatically. Leave empty
+# to manage DNS yourself (the cert is still created but stays pending until you
+# add the validation records shown in `terraform plan`/AWS console).
+# hosted_zone_id = "Z0123456789ABCDEFGHIJ"
+
+# --- Cost / behavior knobs --------------------------------------------------
+# PriceClass_100 (US/CA/EU) is cheapest. _200 and _All add edges at more cost.
+# price_class = "PriceClass_100"
+
+# Object versioning on the origin bucket. Off by default (each build version
+# would otherwise accrue storage cost).
+# enable_versioning = false
+
+# Extra tags merged onto every resource.
+# tags = {
+#   Environment = "prod"
+#   Owner       = "you"
+# }

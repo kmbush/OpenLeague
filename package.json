@@ -10,7 +10,8 @@
     "build": "tsc -b && vite build",
     "build:real": "cross-env VITE_USE_REAL_DATA=true tsc -b && cross-env VITE_USE_REAL_DATA=true vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -b --noEmit"
+    "typecheck": "tsc -b --noEmit",
+    "deploy": "bash scripts/deploy.sh"
   },
   "dependencies": {
     "react": "^18.3.1",
