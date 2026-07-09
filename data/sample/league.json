@@ -4,6 +4,7 @@
   "city": "Spokane",
   "state": "WA",
   "logo_url": null,
+  "show_team_names": true,
   "current_platform": "Sleeper",
   "description": "Demo data for a fantasy-football record book. Fork this repo, drop your own league into /data, flip VITE_USE_REAL_DATA=true, and make it yours.",
   "theme": {

@@ -20,6 +20,12 @@ export interface League {
   /** Optional. When absent, the site renders the league name as styled text. */
   logo_url?: string | null
   /**
+   * Whether fantasy team names are shown publicly. Defaults to true. When
+   * false, team names are hidden on the site AND stripped from the build (for
+   * leagues with team names they'd rather not publish).
+   */
+  show_team_names?: boolean
+  /**
    * Optional browser-tab icon. When absent, the committed generic placeholder
    * (`/favicon.svg`) is used. Point this at your own icon (kept local, not in
    * the public repo) for a branded tab.
@@ -114,6 +120,8 @@ export interface SeasonResult {
   losses: number
   points_for: number
   points_against: number
+  /** The manager's fantasy team name that season. Optional; may be hidden. */
+  team_name?: string
 }
 
 export interface LeagueData {

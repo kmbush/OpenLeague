@@ -91,6 +91,7 @@ export default function SeasonResultsEditor() {
               <th>Losses</th>
               <th>Points for</th>
               <th>Points against</th>
+              <th>Team name</th>
               <th aria-label="Row actions" />
             </tr>
           </thead>
@@ -166,6 +167,16 @@ export default function SeasonResultsEditor() {
                     <CellError message={e.points_against} />
                   </td>
                   <td>
+                    <input
+                      className="admin-input"
+                      placeholder="—"
+                      value={r.team_name ?? ''}
+                      onChange={(ev) =>
+                        patch(index, { team_name: ev.target.value || undefined })
+                      }
+                    />
+                  </td>
+                  <td>
                     <button
                       type="button"
                       className="admin-btn admin-btn--danger admin-btn--sm"
@@ -179,7 +190,7 @@ export default function SeasonResultsEditor() {
             })}
             {visible.length === 0 && (
               <tr>
-                <td colSpan={7} className="admin-muted admin-empty">
+                <td colSpan={8} className="admin-muted admin-empty">
                   No results for this season yet.
                 </td>
               </tr>

@@ -7,23 +7,20 @@ import {
 import type { Season } from '@/lib/types'
 import './history.css'
 
-// --- team names for plaque subtitles (not in the data model) ---------------
-// Keyed by manager display_name. Returns "" for unknown managers.
-const TEAMS: Record<string, string> = {
-  'Marcus D.': 'Cedar Creek FC',
-  'Tyler B.': 'Palouse Panthers',
-  'Ethan R.': 'Ridgeline RB',
-  'Priya N.': 'Riverside Rovers',
-  'DeShawn W.': 'Hoopfest Heroes',
-  'Sam K.': 'Manito Monarchs',
-  'Greg P.': 'Perpetual Rebuild',
-  'Jordan M.': 'Couch Potatoes',
-  'Nick F.': 'The Ghosts',
-  'Brian T.': 'Bench Warmers',
-}
+// --- team names for plaque subtitles (from season_results.team_name) --------
+// The league can hide team names entirely via league.show_team_names = false
+// (also stripped from the bundle at build time when hidden).
+const showTeams = data.league.show_team_names !== false
+const teamByKey = new Map<string, string>(
+  data.season_results
+    .filter((r) => r.team_name)
+    .map((r) => [`${r.season_year}::${r.manager_id}`, r.team_name as string]),
+)
 
-function teamFor(displayName: string): string {
-  return TEAMS[displayName] ?? ''
+/** Team name a manager ran in a given season, or "" (or when hidden). */
+function teamFor(year: number, managerId: string): string {
+  if (!showTeams) return ''
+  return teamByKey.get(`${year}::${managerId}`) ?? ''
 }
 
 // --- formatting helpers ----------------------------------------------------
@@ -159,7 +156,13 @@ export default function History() {
                 {seasonsAsc.map((s) => {
                   const name = getManagerName(s.champion_manager_id)
                   return (
-                    <Plaque key={s.year} year={s.year} name={name} team={teamFor(name)} tone="champ" />
+                    <Plaque
+                      key={s.year}
+                      year={s.year}
+                      name={name}
+                      team={teamFor(s.year, s.champion_manager_id)}
+                      tone="champ"
+                    />
                   )
                 })}
               </div>
@@ -180,7 +183,13 @@ export default function History() {
                 {seasonsAsc.map((s) => {
                   const name = getManagerName(s.last_place_manager_id)
                   return (
-                    <Plaque key={s.year} year={s.year} name={name} team={teamFor(name)} tone="sacko" />
+                    <Plaque
+                      key={s.year}
+                      year={s.year}
+                      name={name}
+                      team={teamFor(s.year, s.last_place_manager_id)}
+                      tone="sacko"
+                    />
                   )
                 })}
               </div>

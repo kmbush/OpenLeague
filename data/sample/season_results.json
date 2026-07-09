@@ -6,7 +6,8 @@
     "wins": 11,
     "losses": 3,
     "points_for": 1818.7,
-    "points_against": 1350.7
+    "points_against": 1350.7,
+    "team_name": "Cedar Creek FC"
   },
   {
     "season_year": 2015,
@@ -15,7 +16,8 @@
     "wins": 10,
     "losses": 4,
     "points_for": 1762,
-    "points_against": 1390
+    "points_against": 1390,
+    "team_name": "Ridgeline RB"
   },
   {
     "season_year": 2015,
@@ -24,7 +26,8 @@
     "wins": 9,
     "losses": 5,
     "points_for": 1688.7,
-    "points_against": 1446.6
+    "points_against": 1446.6,
+    "team_name": "Palouse Panthers"
   },
   {
     "season_year": 2015,
@@ -51,7 +54,8 @@
     "wins": 6,
     "losses": 8,
     "points_for": 1506.4,
-    "points_against": 1647.5
+    "points_against": 1647.5,
+    "team_name": "Couch Potatoes"
   },
   {
     "season_year": 2015,
@@ -69,7 +73,8 @@
     "wins": 4,
     "losses": 10,
     "points_for": 1350.9,
-    "points_against": 1732
+    "points_against": 1732,
+    "team_name": "Perpetual Rebuild"
   },
   {
     "season_year": 2016,
@@ -78,7 +83,8 @@
     "wins": 11,
     "losses": 3,
     "points_for": 1826.1,
-    "points_against": 1350.1
+    "points_against": 1350.1,
+    "team_name": "Palouse Panthers"
   },
   {
     "season_year": 2016,
@@ -96,7 +102,8 @@
     "wins": 9,
     "losses": 5,
     "points_for": 1679.5,
-    "points_against": 1434.5
+    "points_against": 1434.5,
+    "team_name": "Cedar Creek FC"
   },
   {
     "season_year": 2016,
@@ -105,7 +112,8 @@
     "wins": 8,
     "losses": 6,
     "points_for": 1624.6,
-    "points_against": 1510.5
+    "points_against": 1510.5,
+    "team_name": "Ridgeline RB"
   },
   {
     "season_year": 2016,
@@ -123,7 +131,8 @@
     "wins": 6,
     "losses": 8,
     "points_for": 1509,
-    "points_against": 1651
+    "points_against": 1651,
+    "team_name": "Couch Potatoes"
   },
   {
     "season_year": 2016,
@@ -132,7 +141,8 @@
     "wins": 6,
     "losses": 8,
     "points_for": 1452.7,
-    "points_against": 1726.8
+    "points_against": 1726.8,
+    "team_name": "The Ghosts"
   },
   {
     "season_year": 2016,
@@ -141,7 +151,8 @@
     "wins": 4,
     "losses": 10,
     "points_for": 1350.6,
-    "points_against": 1738.6
+    "points_against": 1738.6,
+    "team_name": "Perpetual Rebuild"
   },
   {
     "season_year": 2017,
@@ -150,7 +161,8 @@
     "wins": 11,
     "losses": 3,
     "points_for": 1884.7,
-    "points_against": 1383.7
+    "points_against": 1383.7,
+    "team_name": "Cedar Creek FC"
   },
   {
     "season_year": 2017,
@@ -159,7 +171,8 @@
     "wins": 12,
     "losses": 2,
     "points_for": 1774.2,
-    "points_against": 1372.2
+    "points_against": 1372.2,
+    "team_name": "Perpetual Rebuild"
   },
   {
     "season_year": 2017,
@@ -168,7 +181,8 @@
     "wins": 9,
     "losses": 5,
     "points_for": 1753.3,
-    "points_against": 1453.3
+    "points_against": 1453.3,
+    "team_name": "Riverside Rovers"
   },
   {
     "season_year": 2017,
@@ -177,7 +191,8 @@
     "wins": 8,
     "losses": 6,
     "points_for": 1662.3,
-    "points_against": 1462.3
+    "points_against": 1462.3,
+    "team_name": "Ridgeline RB"
   },
   {
     "season_year": 2017,
@@ -186,7 +201,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1613.6,
-    "points_against": 1514.6
+    "points_against": 1514.6,
+    "team_name": "Palouse Panthers"
   },
   {
     "season_year": 2017,
@@ -213,7 +229,8 @@
     "wins": 6,
     "losses": 8,
     "points_for": 1488.2,
-    "points_against": 1687.2
+    "points_against": 1687.2,
+    "team_name": "The Ghosts"
   },
   {
     "season_year": 2017,
@@ -231,7 +248,8 @@
     "wins": 3,
     "losses": 11,
     "points_for": 1376.5,
-    "points_against": 1775.5
+    "points_against": 1775.5,
+    "team_name": "Couch Potatoes"
   },
   {
     "season_year": 2018,
@@ -240,7 +258,8 @@
     "wins": 11,
     "losses": 3,
     "points_for": 1834.2,
-    "points_against": 1350.2
+    "points_against": 1350.2,
+    "team_name": "Ridgeline RB"
   },
   {
     "season_year": 2018,
@@ -249,7 +268,8 @@
     "wins": 10,
     "losses": 4,
     "points_for": 1770.4,
-    "points_against": 1370.4
+    "points_against": 1370.4,
+    "team_name": "Cedar Creek FC"
   },
   {
     "season_year": 2018,
@@ -258,7 +278,8 @@
     "wins": 9,
     "losses": 5,
     "points_for": 1758.8,
-    "points_against": 1457.8
+    "points_against": 1457.8,
+    "team_name": "Riverside Rovers"
   },
   {
     "season_year": 2018,
@@ -267,7 +288,8 @@
     "wins": 8,
     "losses": 6,
     "points_for": 1655.2,
-    "points_against": 1453.2
+    "points_against": 1453.2,
+    "team_name": "Palouse Panthers"
   },
   {
     "season_year": 2018,
@@ -276,7 +298,8 @@
     "wins": 9,
     "losses": 5,
     "points_for": 1604.5,
-    "points_against": 1505.5
+    "points_against": 1505.5,
+    "team_name": "Bench Warmers"
   },
   {
     "season_year": 2018,
@@ -285,7 +308,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1584.3,
-    "points_against": 1584.3
+    "points_against": 1584.3,
+    "team_name": "Couch Potatoes"
   },
   {
     "season_year": 2018,
@@ -312,7 +336,8 @@
     "wins": 5,
     "losses": 9,
     "points_for": 1400.6,
-    "points_against": 1700.6
+    "points_against": 1700.6,
+    "team_name": "Perpetual Rebuild"
   },
   {
     "season_year": 2018,
@@ -321,7 +346,8 @@
     "wins": 4,
     "losses": 10,
     "points_for": 1350.1,
-    "points_against": 1721.1
+    "points_against": 1721.1,
+    "team_name": "The Ghosts"
   },
   {
     "season_year": 2019,
@@ -330,7 +356,8 @@
     "wins": 11,
     "losses": 3,
     "points_for": 1860.4,
-    "points_against": 1358.4
+    "points_against": 1358.4,
+    "team_name": "Riverside Rovers"
   },
   {
     "season_year": 2019,
@@ -339,7 +366,8 @@
     "wins": 10,
     "losses": 4,
     "points_for": 1762.7,
-    "points_against": 1362.7
+    "points_against": 1362.7,
+    "team_name": "Cedar Creek FC"
   },
   {
     "season_year": 2019,
@@ -357,7 +385,8 @@
     "wins": 8,
     "losses": 6,
     "points_for": 1670.7,
-    "points_against": 1472.8
+    "points_against": 1472.8,
+    "team_name": "Ridgeline RB"
   },
   {
     "season_year": 2019,
@@ -366,7 +395,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1638.6,
-    "points_against": 1536.6
+    "points_against": 1536.6,
+    "team_name": "Hoopfest Heroes"
   },
   {
     "season_year": 2019,
@@ -375,7 +405,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1593.5,
-    "points_against": 1594.5
+    "points_against": 1594.5,
+    "team_name": "Couch Potatoes"
   },
   {
     "season_year": 2019,
@@ -384,7 +415,8 @@
     "wins": 8,
     "losses": 6,
     "points_for": 1549.6,
-    "points_against": 1650.6
+    "points_against": 1650.6,
+    "team_name": "The Ghosts"
   },
   {
     "season_year": 2019,
@@ -393,7 +425,8 @@
     "wins": 6,
     "losses": 8,
     "points_for": 1447.7,
-    "points_against": 1648.7
+    "points_against": 1648.7,
+    "team_name": "Bench Warmers"
   },
   {
     "season_year": 2019,
@@ -402,7 +435,8 @@
     "wins": 4,
     "losses": 10,
     "points_for": 1387.6,
-    "points_against": 1686.6
+    "points_against": 1686.6,
+    "team_name": "Palouse Panthers"
   },
   {
     "season_year": 2019,
@@ -411,7 +445,8 @@
     "wins": 4,
     "losses": 10,
     "points_for": 1350.1,
-    "points_against": 1734.1
+    "points_against": 1734.1,
+    "team_name": "Perpetual Rebuild"
   },
   {
     "season_year": 2020,
@@ -420,7 +455,8 @@
     "wins": 11,
     "losses": 3,
     "points_for": 1850.8,
-    "points_against": 1350.8
+    "points_against": 1350.8,
+    "team_name": "Palouse Panthers"
   },
   {
     "season_year": 2020,
@@ -429,7 +465,8 @@
     "wins": 10,
     "losses": 4,
     "points_for": 1769.1,
-    "points_against": 1370.1
+    "points_against": 1370.1,
+    "team_name": "Hoopfest Heroes"
   },
   {
     "season_year": 2020,
@@ -438,7 +475,8 @@
     "wins": 11,
     "losses": 3,
     "points_for": 1744.9,
-    "points_against": 1445.9
+    "points_against": 1445.9,
+    "team_name": "Bench Warmers"
   },
   {
     "season_year": 2020,
@@ -447,7 +485,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1682.9,
-    "points_against": 1481
+    "points_against": 1481,
+    "team_name": "Riverside Rovers"
   },
   {
     "season_year": 2020,
@@ -456,7 +495,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1632.4,
-    "points_against": 1532.4
+    "points_against": 1532.4,
+    "team_name": "Ridgeline RB"
   },
   {
     "season_year": 2020,
@@ -465,7 +505,8 @@
     "wins": 6,
     "losses": 8,
     "points_for": 1589.7,
-    "points_against": 1587.7
+    "points_against": 1587.7,
+    "team_name": "Cedar Creek FC"
   },
   {
     "season_year": 2020,
@@ -474,7 +515,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1494.6,
-    "points_against": 1595.5
+    "points_against": 1595.5,
+    "team_name": "Manito Monarchs"
   },
   {
     "season_year": 2020,
@@ -483,7 +525,8 @@
     "wins": 6,
     "losses": 8,
     "points_for": 1442.7,
-    "points_against": 1644.7
+    "points_against": 1644.7,
+    "team_name": "The Ghosts"
   },
   {
     "season_year": 2020,
@@ -492,7 +535,8 @@
     "wins": 5,
     "losses": 9,
     "points_for": 1420.8,
-    "points_against": 1722.8
+    "points_against": 1722.8,
+    "team_name": "Perpetual Rebuild"
   },
   {
     "season_year": 2020,
@@ -501,7 +545,8 @@
     "wins": 3,
     "losses": 11,
     "points_for": 1350.1,
-    "points_against": 1739.1
+    "points_against": 1739.1,
+    "team_name": "Couch Potatoes"
   },
   {
     "season_year": 2021,
@@ -510,7 +555,8 @@
     "wins": 11,
     "losses": 3,
     "points_for": 1853.3,
-    "points_against": 1355.3
+    "points_against": 1355.3,
+    "team_name": "Cedar Creek FC"
   },
   {
     "season_year": 2021,
@@ -519,7 +565,8 @@
     "wins": 10,
     "losses": 4,
     "points_for": 1785.2,
-    "points_against": 1384.2
+    "points_against": 1384.2,
+    "team_name": "Riverside Rovers"
   },
   {
     "season_year": 2021,
@@ -528,7 +575,8 @@
     "wins": 9,
     "losses": 5,
     "points_for": 1730.3,
-    "points_against": 1429.3
+    "points_against": 1429.3,
+    "team_name": "Palouse Panthers"
   },
   {
     "season_year": 2021,
@@ -537,7 +585,8 @@
     "wins": 8,
     "losses": 6,
     "points_for": 1666.5,
-    "points_against": 1466.5
+    "points_against": 1466.5,
+    "team_name": "Hoopfest Heroes"
   },
   {
     "season_year": 2021,
@@ -546,7 +595,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1642.7,
-    "points_against": 1542.7
+    "points_against": 1542.7,
+    "team_name": "Ridgeline RB"
   },
   {
     "season_year": 2021,
@@ -555,7 +605,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1567.6,
-    "points_against": 1569.6
+    "points_against": 1569.6,
+    "team_name": "Couch Potatoes"
   },
   {
     "season_year": 2021,
@@ -564,7 +615,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1486.1,
-    "points_against": 1587.1
+    "points_against": 1587.1,
+    "team_name": "Manito Monarchs"
   },
   {
     "season_year": 2021,
@@ -573,7 +625,8 @@
     "wins": 6,
     "losses": 8,
     "points_for": 1450.3,
-    "points_against": 1651.3
+    "points_against": 1651.3,
+    "team_name": "The Ghosts"
   },
   {
     "season_year": 2021,
@@ -582,7 +635,8 @@
     "wins": 5,
     "losses": 9,
     "points_for": 1416.3,
-    "points_against": 1715.3
+    "points_against": 1715.3,
+    "team_name": "Perpetual Rebuild"
   },
   {
     "season_year": 2021,
@@ -591,7 +645,8 @@
     "wins": 4,
     "losses": 10,
     "points_for": 1350.7,
-    "points_against": 1746.6
+    "points_against": 1746.6,
+    "team_name": "Bench Warmers"
   },
   {
     "season_year": 2022,
@@ -600,7 +655,8 @@
     "wins": 11,
     "losses": 3,
     "points_for": 1838.1,
-    "points_against": 1350.1
+    "points_against": 1350.1,
+    "team_name": "Hoopfest Heroes"
   },
   {
     "season_year": 2022,
@@ -609,7 +665,8 @@
     "wins": 10,
     "losses": 4,
     "points_for": 1810.5,
-    "points_against": 1389.5
+    "points_against": 1389.5,
+    "team_name": "Palouse Panthers"
   },
   {
     "season_year": 2022,
@@ -627,7 +684,8 @@
     "wins": 8,
     "losses": 6,
     "points_for": 1713.7,
-    "points_against": 1460.7
+    "points_against": 1460.7,
+    "team_name": "Riverside Rovers"
   },
   {
     "season_year": 2022,
@@ -636,7 +694,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1681,
-    "points_against": 1507
+    "points_against": 1507,
+    "team_name": "Cedar Creek FC"
   },
   {
     "season_year": 2022,
@@ -645,7 +704,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1610.3,
-    "points_against": 1518.3
+    "points_against": 1518.3,
+    "team_name": "Couch Potatoes"
   },
   {
     "season_year": 2022,
@@ -654,7 +714,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1594.5,
-    "points_against": 1586.5
+    "points_against": 1586.5,
+    "team_name": "Ridgeline RB"
   },
   {
     "season_year": 2022,
@@ -663,7 +724,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1524.9,
-    "points_against": 1597.8
+    "points_against": 1597.8,
+    "team_name": "Bench Warmers"
   },
   {
     "season_year": 2022,
@@ -681,7 +743,8 @@
     "wins": 4,
     "losses": 10,
     "points_for": 1475.5,
-    "points_against": 1710.5
+    "points_against": 1710.5,
+    "team_name": "Manito Monarchs"
   },
   {
     "season_year": 2022,
@@ -690,7 +753,8 @@
     "wins": 5,
     "losses": 9,
     "points_for": 1409.7,
-    "points_against": 1727.7
+    "points_against": 1727.7,
+    "team_name": "Perpetual Rebuild"
   },
   {
     "season_year": 2022,
@@ -699,7 +763,8 @@
     "wins": 4,
     "losses": 10,
     "points_for": 1350.5,
-    "points_against": 1736.5
+    "points_against": 1736.5,
+    "team_name": "The Ghosts"
   },
   {
     "season_year": 2023,
@@ -708,7 +773,8 @@
     "wins": 11,
     "losses": 3,
     "points_for": 1845.2,
-    "points_against": 1350.2
+    "points_against": 1350.2,
+    "team_name": "Riverside Rovers"
   },
   {
     "season_year": 2023,
@@ -735,7 +801,8 @@
     "wins": 9,
     "losses": 5,
     "points_for": 1717.5,
-    "points_against": 1461.5
+    "points_against": 1461.5,
+    "team_name": "Cedar Creek FC"
   },
   {
     "season_year": 2023,
@@ -744,7 +811,8 @@
     "wins": 8,
     "losses": 6,
     "points_for": 1647.8,
-    "points_against": 1475.8
+    "points_against": 1475.8,
+    "team_name": "Hoopfest Heroes"
   },
   {
     "season_year": 2023,
@@ -753,7 +821,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1632,
-    "points_against": 1543
+    "points_against": 1543,
+    "team_name": "Ridgeline RB"
   },
   {
     "season_year": 2023,
@@ -762,7 +831,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1568.1,
-    "points_against": 1561.2
+    "points_against": 1561.2,
+    "team_name": "Palouse Panthers"
   },
   {
     "season_year": 2023,
@@ -771,7 +841,8 @@
     "wins": 6,
     "losses": 8,
     "points_for": 1505.8,
-    "points_against": 1578.7
+    "points_against": 1578.7,
+    "team_name": "Manito Monarchs"
   },
   {
     "season_year": 2023,
@@ -789,7 +860,8 @@
     "wins": 5,
     "losses": 9,
     "points_for": 1465.3,
-    "points_against": 1700.3
+    "points_against": 1700.3,
+    "team_name": "Perpetual Rebuild"
   },
   {
     "season_year": 2023,
@@ -798,7 +870,8 @@
     "wins": 5,
     "losses": 9,
     "points_for": 1395.4,
-    "points_against": 1714.4
+    "points_against": 1714.4,
+    "team_name": "Bench Warmers"
   },
   {
     "season_year": 2023,
@@ -807,7 +880,8 @@
     "wins": 3,
     "losses": 11,
     "points_for": 1350.8,
-    "points_against": 1744.8
+    "points_against": 1744.8,
+    "team_name": "Couch Potatoes"
   },
   {
     "season_year": 2024,
@@ -816,7 +890,8 @@
     "wins": 11,
     "losses": 3,
     "points_for": 1863.7,
-    "points_against": 1365.7
+    "points_against": 1365.7,
+    "team_name": "Ridgeline RB"
   },
   {
     "season_year": 2024,
@@ -843,7 +918,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1687.5,
-    "points_against": 1487.5
+    "points_against": 1487.5,
+    "team_name": "Riverside Rovers"
   },
   {
     "season_year": 2024,
@@ -852,7 +928,8 @@
     "wins": 8,
     "losses": 6,
     "points_for": 1600,
-    "points_against": 1499.1
+    "points_against": 1499.1,
+    "team_name": "Manito Monarchs"
   },
   {
     "season_year": 2024,
@@ -861,7 +938,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1577.4,
-    "points_against": 1578.4
+    "points_against": 1578.4,
+    "team_name": "Palouse Panthers"
   },
   {
     "season_year": 2024,
@@ -870,7 +948,8 @@
     "wins": 5,
     "losses": 9,
     "points_for": 1521.5,
-    "points_against": 1621.5
+    "points_against": 1621.5,
+    "team_name": "Cedar Creek FC"
   },
   {
     "season_year": 2024,
@@ -879,7 +958,8 @@
     "wins": 4,
     "losses": 10,
     "points_for": 1449.2,
-    "points_against": 1647.2
+    "points_against": 1647.2,
+    "team_name": "Hoopfest Heroes"
   },
   {
     "season_year": 2024,
@@ -888,7 +968,8 @@
     "wins": 5,
     "losses": 9,
     "points_for": 1429.5,
-    "points_against": 1729.5
+    "points_against": 1729.5,
+    "team_name": "Perpetual Rebuild"
   },
   {
     "season_year": 2024,
@@ -897,7 +978,8 @@
     "wins": 4,
     "losses": 10,
     "points_for": 1350.4,
-    "points_against": 1750.4
+    "points_against": 1750.4,
+    "team_name": "Bench Warmers"
   },
   {
     "season_year": 2025,
@@ -906,7 +988,8 @@
     "wins": 12,
     "losses": 2,
     "points_for": 1884.3,
-    "points_against": 1383.3
+    "points_against": 1383.3,
+    "team_name": "Manito Monarchs"
   },
   {
     "season_year": 2025,
@@ -933,7 +1016,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1695,
-    "points_against": 1495
+    "points_against": 1495,
+    "team_name": "Cedar Creek FC"
   },
   {
     "season_year": 2025,
@@ -942,7 +1026,8 @@
     "wins": 7,
     "losses": 7,
     "points_for": 1603.7,
-    "points_against": 1505.8
+    "points_against": 1505.8,
+    "team_name": "Hoopfest Heroes"
   },
   {
     "season_year": 2025,
@@ -951,7 +1036,8 @@
     "wins": 6,
     "losses": 8,
     "points_for": 1567.1,
-    "points_against": 1569
+    "points_against": 1569,
+    "team_name": "Riverside Rovers"
   },
   {
     "season_year": 2025,
@@ -960,7 +1046,8 @@
     "wins": 6,
     "losses": 8,
     "points_for": 1512.2,
-    "points_against": 1613.2
+    "points_against": 1613.2,
+    "team_name": "Palouse Panthers"
   },
   {
     "season_year": 2025,
@@ -969,7 +1056,8 @@
     "wins": 4,
     "losses": 10,
     "points_for": 1470.2,
-    "points_against": 1668.2
+    "points_against": 1668.2,
+    "team_name": "Ridgeline RB"
   },
   {
     "season_year": 2025,
@@ -978,7 +1066,8 @@
     "wins": 5,
     "losses": 9,
     "points_for": 1397.8,
-    "points_against": 1696.8
+    "points_against": 1696.8,
+    "team_name": "Bench Warmers"
   },
   {
     "season_year": 2025,
@@ -987,6 +1076,7 @@
     "wins": 4,
     "losses": 10,
     "points_for": 1365.8,
-    "points_against": 1765.8
+    "points_against": 1765.8,
+    "team_name": "Perpetual Rebuild"
   }
 ]

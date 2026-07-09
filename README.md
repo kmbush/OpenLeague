@@ -109,6 +109,7 @@ A single object describing the league.
 | `state` | string | Home state |
 | `logo_url` | string \| null | Logo image URL; `null` renders the name as styled text |
 | `favicon_url` | string \| null (optional) | Browser-tab icon; `null`/omitted uses the committed generic placeholder (`/favicon.svg`) |
+| `show_team_names` | boolean (optional) | Defaults to `true`. `false` hides all fantasy team names and strips them from the build |
 | `current_platform` | string | e.g. `Sleeper` |
 | `description` | string | Short blurb shown on the landing page |
 | `theme` | object | `{ primary, accent, secondary }` — see [Theming](#theming) |
@@ -233,6 +234,9 @@ An array of per-manager, per-season results. One row for each manager in each se
 | `losses` | number | Regular-season losses |
 | `points_for` | number | Total points scored |
 | `points_against` | number | Total points allowed |
+| `team_name` | string (optional) | The manager's fantasy team name that season (shown on the History walls) |
+
+Team names can be hidden globally with `show_team_names: false` in `league.json` — handy for a public site when some team names aren't fit to publish. When hidden they're not just visually removed, they're **stripped from the build** (like `legal_name`), so they never ship.
 
 ```json
 [
@@ -243,7 +247,8 @@ An array of per-manager, per-season results. One row for each manager in each se
     "wins": 11,
     "losses": 3,
     "points_for": 1875.0,
-    "points_against": 1596.8
+    "points_against": 1596.8,
+    "team_name": "Cedar Creek FC"
   }
 ]
 ```

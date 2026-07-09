@@ -133,6 +133,20 @@ export default function LeagueEditor() {
           />
         </Field>
 
+        <Field
+          label="Team names"
+          hint="Uncheck to hide all fantasy team names on the public site — they're also stripped from the build."
+        >
+          <label className="admin-check">
+            <input
+              type="checkbox"
+              checked={draft.show_team_names !== false}
+              onChange={(e) => set({ show_team_names: e.target.checked })}
+            />
+            Show team names publicly
+          </label>
+        </Field>
+
         <fieldset className="admin-fieldset">
           <legend className="admin-label">Theme (live preview)</legend>
           <div className="admin-form__row">

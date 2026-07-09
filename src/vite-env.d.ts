@@ -7,3 +7,10 @@ declare module 'virtual:openleague/public-managers' {
   const managers: Manager[]
   export default managers
 }
+
+// Public season results, with `team_name` blanked when the league hides teams.
+declare module 'virtual:openleague/public-season-results' {
+  import type { SeasonResult } from './lib/types'
+  const results: SeasonResult[]
+  export default results
+}

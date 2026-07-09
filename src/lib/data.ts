@@ -9,7 +9,9 @@ import league from '@data/league.json'
 // (The admin UI reads real legal names from disk via the dev-only API.)
 import managers from 'virtual:openleague/public-managers'
 import seasons from '@data/seasons.json'
-import seasonResults from '@data/season_results.json'
+// Public results with `team_name` blanked at build time when the league hides
+// team names. (The admin reads real team names from disk via the dev-only API.)
+import seasonResults from 'virtual:openleague/public-season-results'
 import timelineEvents from '@data/timeline_events.json'
 
 import type {
