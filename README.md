@@ -47,24 +47,26 @@ Only `/data/sample/` is tracked. Everything else in `/data/` is ignored by git (
 
 ### Choosing which data to build
 
-The `VITE_USE_REAL_DATA` environment variable controls the source:
+Two environment variables control the source:
 
-- unset or `false` → sample data (default)
-- `true` → your real data in `/data`
+- `VITE_USE_REAL_DATA` — unset/`false` → sample data (default); `true` → your real data
+- `OPENLEAGUE_DATA_DIR` — where your real data lives. Defaults to `./data`, but can point **anywhere**, including a standalone repo outside the project (absolute path recommended). Only applies when `VITE_USE_REAL_DATA=true`.
 
-Copy `.env.example` to `.env` and flip the value, or pass it inline:
+Copy `.env.example` to `.env` and set them, or pass inline:
 
 ```bash
 VITE_USE_REAL_DATA=true npm run build
+# or, with data kept outside the project:
+OPENLEAGUE_DATA_DIR=/home/you/leagues/your-league-data npm run build:real
 ```
 
-The `npm run build:real` script does exactly this for you.
+The `npm run build:real` script sets `VITE_USE_REAL_DATA=true` for you (and respects `OPENLEAGUE_DATA_DIR` from your environment / `.env`).
 
 ### Starting your own league
 
-1. Copy the five JSON files from `/data/sample/` into `/data/`.
+1. Put your five JSON files where your real data will live — either `./data`, or a folder outside the project that you point `OPENLEAGUE_DATA_DIR` at (see [Backing up your real data](#backing-up-your-real-data)). Copy `/data/sample/*` as a starting point.
 2. Edit them — by hand, or through the [admin UI](#admin-interface-local-only). To edit **real** data in the admin, run `VITE_USE_REAL_DATA=true npm run dev` (plain `npm run dev` edits the sample).
-3. Commit the change to your private data repo (see [Backing up your real data](#backing-up-your-real-data)).
+3. Commit the change to your private data repo.
 4. Build with `npm run build:real`.
 
 ### What stays private
@@ -78,18 +80,23 @@ Rule of thumb: **real names, finances, and logo → `/data/` (plus a private bac
 
 ### Backing up your real data
 
-`/data/` is deliberately outside version control in the public repo, so it needs its own backup. The recommended pattern:
-
-**Keep `/data/` as its own separate _private_ git repo, nested inside the gitignored folder.** The public repo ignores `/data/*` (see `.gitignore`), so it never sees the nested `.git`. You get full version history and an off-machine backup for your real data — names, finances, and logo — while keeping it private.
+Your real data isn't in the public repo, so it needs its own home. **Recommended: keep it as a standalone _private_ git repo in its own folder, outside this project**, and point `OPENLEAGUE_DATA_DIR` at it. Clean separation — no repo nested inside another — and full version history + off-machine backup for your names, finances, and logo.
 
 ```bash
-cd data
-git init
-git remote add origin git@github.com:you/your-league-data.git   # a PRIVATE repo
-git add .
-git commit -m "League data"
-git push -u origin main
+# somewhere outside this project:
+git clone git@github.com:you/your-league-data.git   # a PRIVATE repo
+cd your-league-data                                  # holds league.json, managers.json, …
+
+# then, in this project's .env:
+#   VITE_USE_REAL_DATA=true
+#   OPENLEAGUE_DATA_DIR=/absolute/path/to/your-league-data
 ```
+
+Whenever you edit real data, commit it in that repo. To deploy, `npm run build:real` reads straight from it.
+
+> Prefer to keep data inside the project instead? You can — `./data` is the
+> default and is gitignored. But a separate external repo avoids nesting one git
+> repo inside another, which is why it's the recommendation.
 
 Commit here every time you edit real data (typically once or a few times a year).
 
