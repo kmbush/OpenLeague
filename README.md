@@ -63,12 +63,34 @@ The `npm run build:real` script does exactly this for you.
 ### Starting your own league
 
 1. Copy the five JSON files from `/data/sample/` into `/data/`.
-2. Edit them — by hand, or through the [admin UI](#admin-interface-local-only).
-3. Build with `npm run build:real`.
+2. Edit them — by hand, or through the [admin UI](#admin-interface-local-only). To edit **real** data in the admin, run `VITE_USE_REAL_DATA=true npm run dev` (plain `npm run dev` edits the sample).
+3. Commit the change to your private data repo (see [Backing up your real data](#backing-up-your-real-data)).
+4. Build with `npm run build:real`.
 
-### Privacy note
+### What stays private
 
-`legal_name` is **stripped (blanked) from the production bundle at build time** — it never ships to the public site. It exists only for your own reference in the local admin UI. The public site only ever shows `display_name` (e.g. `Dylan R.`).
+Rule of thumb: **real names, finances, and logo → `/data/` (plus a private backup repo). The public repo and `/data/sample/` stay fake.** Nothing real should ever land in the public repo.
+
+- **`legal_name`** is **stripped (blanked) from the production bundle at build time** by the `public-data` Vite plugin — it never ships to the public site, in dev or prod. It exists only for your own reference in the local admin. The public site only ever shows `display_name` (e.g. `Dylan R.`).
+- **Real logo files** (`public/assets/logo*.svg`) are **gitignored** and kept local. The committed sample uses the styled-wordmark fallback (`logo_url: null`), so a fresh public clone never publishes a real brand mark. Drop your own logo into `public/assets/` and point `logo_url` at it in your `/data/league.json`.
+- **Finances, real timeline details, everything else real** live in `/data/`, which is gitignored.
+
+### Backing up your real data
+
+`/data/` is deliberately outside version control in the public repo, so it needs its own backup. The recommended pattern:
+
+**Keep `/data/` as its own separate _private_ git repo, nested inside the gitignored folder.** The public repo ignores `/data/*` (see `.gitignore`), so it never sees the nested `.git`. You get full version history and an off-machine backup for your real data — names, finances, and logo — while keeping it private.
+
+```bash
+cd data
+git init
+git remote add origin git@github.com:you/your-league-data.git   # a PRIVATE repo
+git add .
+git commit -m "League data"
+git push -u origin main
+```
+
+Commit here every time you edit real data (typically once or a few times a year).
 
 ## Data model
 
@@ -102,9 +124,11 @@ A single object describing the league.
 }
 ```
 
-> `logo_url` may be an absolute URL or a path served from `public/` (the bundled
-> Sasquatch mark lives at `/assets/logo-ice.svg`). If it's `null`, the league
-> name renders as a styled wordmark instead — never a broken image.
+> `logo_url` may be an absolute URL or a path served from `public/` (e.g.
+> `/assets/logo-ice.svg`). Real logo files under `public/assets/logo*.svg` are
+> [gitignored](#what-stays-private) and kept local. If `logo_url` is `null` —
+> as in the committed sample — the league name renders as a styled wordmark
+> instead, never a broken image.
 
 ### `timeline_events.json`
 
@@ -238,11 +262,13 @@ These are wired into CSS custom properties at runtime (along with derived transl
 
 If `logo_url` is `null` or empty, the site renders the league name as a styled wordmark — no broken image.
 
-Want to go deeper? The rest of the chrome tokens (`bg`, layered `surface`s, `text-high/-mid/-low`, `profit`, `loss`, radii, shadows, motion) live in `src/styles/global.css`. The bundled logo has several recolored variants in `public/assets/` (`logo.svg` uses `currentColor` if you want to tint it via CSS).
+Want to go deeper? The rest of the chrome tokens (`bg`, layered `surface`s, `text-high/-mid/-low`, `profit`, `loss`, radii, shadows, motion) live in `src/styles/global.css`. If you keep local logo files in `public/assets/` (they're gitignored — see [What stays private](#what-stays-private)), a `logo.svg` using `currentColor` can be tinted via CSS.
 
 ## Admin interface (local only)
 
 Available **only in dev** (`npm run dev`) at [`/admin`](http://localhost:5173/admin). It is completely excluded from production builds — dev-guarded and tree-shaken, so neither the admin bundle nor its write-to-disk API exists in `dist/`.
+
+Plain `npm run dev` edits the **sample** data. To edit your **real** data in `/data`, start dev with the toggle: `VITE_USE_REAL_DATA=true npm run dev`. The header shows which dataset is live. After editing, commit the change to your [private data repo](#backing-up-your-real-data).
 
 It provides CRUD forms for all five entities with validation:
 
@@ -272,16 +298,32 @@ vite.config.ts
 
 ## Deploy
 
-It's a plain static site. Build with your real data, then serve the output directory:
+It's a plain static site — `npm run build:real` bakes `/data` into `dist/`, which you can serve from any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages, S3, …).
+
+There is **no CI/CD yet**. Deploys are built and pushed **manually from the maintainer's machine** (see [Roadmap](#roadmap)). The current target is **AWS S3 + CloudFront**.
+
+### Manual deploy to AWS S3 + CloudFront
 
 ```bash
-npm run build:real
-# serve dist/ on any static host
+npm run build:real                                        # bakes /data into dist/
+aws s3 sync dist/ s3://YOUR_BUCKET/ --delete              # upload, prune stale files
+aws cloudfront create-invalidation \
+  --distribution-id YOUR_DIST_ID --paths '/*'             # bust the CDN cache
 ```
 
-Works on Netlify, Vercel, GitHub Pages, Cloudflare Pages, S3 — anywhere that serves static files.
+One-time AWS setup:
 
-The site uses client-side routing (`BrowserRouter`), so configure your host to fall back to `index.html` for unknown routes (the standard SPA fallback). Otherwise a hard refresh on `/roster` will 404.
+- **Keep the S3 bucket private.** Serve it through CloudFront using an **Origin Access Control (OAC)** — don't enable public S3 website hosting.
+- **SPA fallback.** The site uses client-side routing (`BrowserRouter`), so add CloudFront **custom error responses** mapping **403 → `/index.html`** and **404 → `/index.html`**, each with **response code 200**. Without this, a hard refresh on `/roster` will 404.
+
+Any other static host works too — just configure the equivalent `index.html` fallback for unknown routes.
+
+## Roadmap
+
+Deliberately deferred, tracked as known future work (not oversights) for an open-source project where deployment is currently local/manual:
+
+- **Automated CI/CD.** Planned shape: a GitHub Actions workflow living in the **private data repo** that checks out the public code, injects the private `/data` and logo, assumes an AWS role via **OIDC**, and runs `build:real` → `aws s3 sync` → CloudFront invalidation. For now this is the manual flow above.
+- **Automated test suite.** Not yet implemented; correctness currently rests on the admin UI's validation and the [hand-editor consistency rules](#consistency-rules-for-hand-editors).
 
 ## License
 
