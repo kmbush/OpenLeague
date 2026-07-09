@@ -109,6 +109,18 @@ export default function LeagueEditor() {
               onChange={(e) => set({ logo_url: e.target.value || null })}
             />
           </Field>
+          <Field
+            label="Favicon URL"
+            htmlFor="lg-favicon"
+            hint="Optional browser-tab icon — blank uses the generic placeholder."
+          >
+            <input
+              id="lg-favicon"
+              className="admin-input"
+              value={draft.favicon_url ?? ''}
+              onChange={(e) => set({ favicon_url: e.target.value || null })}
+            />
+          </Field>
         </div>
 
         <Field label="Description" htmlFor="lg-desc" error={errors.description}>

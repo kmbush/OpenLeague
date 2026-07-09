@@ -24,6 +24,14 @@ export default function App() {
   useLayoutEffect(() => {
     applyTheme(data.league.theme)
     document.title = data.league.name
+    // Swap the tab icon to the league's own favicon when configured. The
+    // committed default (index.html) is a generic placeholder, so a real brand
+    // mark never ships in the public repo.
+    const favicon = data.league.favicon_url
+    if (favicon) {
+      const link = document.getElementById('favicon')
+      if (link instanceof HTMLLinkElement) link.href = favicon
+    }
   }, [])
 
   return (

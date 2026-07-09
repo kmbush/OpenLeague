@@ -19,6 +19,12 @@ export interface League {
   state: string
   /** Optional. When absent, the site renders the league name as styled text. */
   logo_url?: string | null
+  /**
+   * Optional browser-tab icon. When absent, the committed generic placeholder
+   * (`/favicon.svg`) is used. Point this at your own icon (kept local, not in
+   * the public repo) for a branded tab.
+   */
+  favicon_url?: string | null
   current_platform: string
   description: string
   theme: Theme

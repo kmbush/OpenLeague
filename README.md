@@ -73,6 +73,7 @@ Rule of thumb: **real names, finances, and logo → `/data/` (plus a private bac
 
 - **`legal_name`** is **stripped (blanked) from the production bundle at build time** by the `public-data` Vite plugin — it never ships to the public site, in dev or prod. It exists only for your own reference in the local admin. The public site only ever shows `display_name` (e.g. `Dylan R.`).
 - **Real logo files** (`public/assets/logo*.svg`) are **gitignored** and kept local. The committed sample uses the styled-wordmark fallback (`logo_url: null`), so a fresh public clone never publishes a real brand mark. Drop your own logo into `public/assets/` and point `logo_url` at it in your `/data/league.json`.
+- **The browser-tab favicon** is a committed generic placeholder (`public/favicon.svg`); the site swaps it to `league.favicon_url` at runtime. Point that at a local (gitignored) icon — e.g. `public/assets/logo-favicon.svg` — so your brand mark shows in the tab without shipping in the public repo.
 - **Finances, real timeline details, everything else real** live in `/data/`, which is gitignored.
 
 ### Backing up your real data
@@ -107,6 +108,7 @@ A single object describing the league.
 | `city` | string | Home city |
 | `state` | string | Home state |
 | `logo_url` | string \| null | Logo image URL; `null` renders the name as styled text |
+| `favicon_url` | string \| null (optional) | Browser-tab icon; `null`/omitted uses the committed generic placeholder (`/favicon.svg`) |
 | `current_platform` | string | e.g. `Sleeper` |
 | `description` | string | Short blurb shown on the landing page |
 | `theme` | object | `{ primary, accent, secondary }` — see [Theming](#theming) |
