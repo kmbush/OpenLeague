@@ -1,7 +1,12 @@
 import LineChart, { niceTicks } from '@/components/charts/LineChart'
 import AreaChart from '@/components/charts/AreaChart'
 import { data } from '@/lib/data'
-import { buyInByYear, cumulativePrizePool, managerFinances } from '@/lib/stats'
+import {
+  buyInByYear,
+  cumulativePrizePool,
+  houseRake,
+  managerFinances,
+} from '@/lib/stats'
 import './finances.css'
 
 // "$1,240" — plain integer dollars.
@@ -36,14 +41,25 @@ export default function Finances() {
   const bottom = tracked[tracked.length - 1]
   const signed = (n: number) => (n >= 0 ? `+$${n.toLocaleString('en-US')}` : `−$${Math.abs(n).toLocaleString('en-US')}`)
 
+  // House rake is derived: buy-ins collected minus prize money paid out.
+  const { rake, collected } = houseRake(data)
+  const rakePct = collected > 0 ? Math.round((rake / collected) * 100) : 0
+  const rakeDetail =
+    rake === 0
+      ? '100% of every pool paid back out'
+      : rake > 0
+        ? `${rakePct}% held back — payouts don't cover the pool`
+        : `pays out ${usd(-rake)} more than it collects`
+
   return (
     <>
       <header className="fin-head">
         <div className="kicker kicker--accent">// The ledger</div>
         <h1>Follow the Money</h1>
         <p className="fin-head__sub">
-          {usd(poolTotal)} has cycled through this league since {data.league.founded_year} — every
-          dollar paid back out. Here's who's up, who's down, and how the stakes have climbed.
+          {usd(poolTotal)} has cycled through this league since {data.league.founded_year}
+          {rake === 0 ? ' — every dollar paid back out' : ''}. Here's who's up, who's down, and
+          how the stakes have climbed.
         </p>
       </header>
 
@@ -68,8 +84,10 @@ export default function Finances() {
         )}
         <article className="card fin-card">
           <div className="fin-card__label">House rake</div>
-          <div className="fin-card__value is-primary">$0</div>
-          <div className="fin-card__detail">100% of every pool paid back out</div>
+          <div className={`fin-card__value ${rake === 0 ? 'is-primary' : 'is-loss'}`}>
+            {usd(rake)}
+          </div>
+          <div className="fin-card__detail">{rakeDetail}</div>
         </article>
       </section>
 

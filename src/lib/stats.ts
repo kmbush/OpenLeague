@@ -199,6 +199,31 @@ export function leagueSummary(data: LeagueData): LeagueSummary {
   }
 }
 
+export interface HouseRake {
+  /** Total buy-ins collected across all seasons (buy_in × participants). */
+  collected: number
+  /** Total prize money paid out across all seasons. */
+  distributed: number
+  /** collected − distributed. 0 means every dollar was paid back out. */
+  rake: number
+}
+
+/**
+ * Money the league kept vs. paid out. Derived from each season's buy-in ×
+ * participant count minus its payout structure — so if a payout doesn't sum to
+ * the pool collected, the difference shows up here instead of silently vanishing.
+ */
+export function houseRake(data: LeagueData): HouseRake {
+  const sizeByYear = leagueSizeByYear(data)
+  let collected = 0
+  let distributed = 0
+  for (const s of data.seasons) {
+    collected += s.buy_in * (sizeByYear.get(s.year) ?? 0)
+    distributed += payoutTotal(s)
+  }
+  return { collected, distributed, rake: collected - distributed }
+}
+
 // --- 5. champion / sacko leaderboards --------------------------------------
 
 /** Build a leaderboard from a per-season manager-id selector. */
