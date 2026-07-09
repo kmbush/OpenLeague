@@ -614,11 +614,6 @@ a:hover {
   background: rgba(255, 255, 255, 0.05);
   border-color: var(--border-strong);
 }
-.badge--removed {
-  color: var(--negative);
-  background: rgba(229, 106, 90, 0.12);
-  border-color: rgba(229, 106, 90, 0.25);
-}
 .badge--neutral {
   color: var(--text-muted);
   background: rgba(255, 255, 255, 0.05);

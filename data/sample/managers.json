@@ -7,7 +7,8 @@
     "join_year": 2015,
     "leave_year": null,
     "status": "active",
-    "tracked": true
+    "tracked": true,
+    "commissioner_role": "commissioner"
   },
   {
     "id": "mgr_02",
@@ -17,7 +18,8 @@
     "join_year": 2017,
     "leave_year": null,
     "status": "active",
-    "tracked": true
+    "tracked": true,
+    "commissioner_role": "co-commissioner"
   },
   {
     "id": "mgr_03",
@@ -27,7 +29,8 @@
     "join_year": 2015,
     "leave_year": null,
     "status": "active",
-    "tracked": true
+    "tracked": true,
+    "commissioner_role": "co-commissioner"
   },
   {
     "id": "mgr_04",
@@ -96,7 +99,7 @@
     "avatar_url": null,
     "join_year": 2016,
     "leave_year": 2022,
-    "status": "removed",
+    "status": "retired",
     "tracked": true
   },
   {
@@ -116,7 +119,7 @@
     "avatar_url": null,
     "join_year": 2015,
     "leave_year": 2018,
-    "status": "removed",
+    "status": "retired",
     "tracked": false
   },
   {
@@ -146,7 +149,7 @@
     "avatar_url": null,
     "join_year": 2022,
     "leave_year": 2025,
-    "status": "removed",
+    "status": "retired",
     "tracked": false
   },
   {
@@ -156,7 +159,7 @@
     "avatar_url": null,
     "join_year": 2023,
     "leave_year": 2023,
-    "status": "removed",
+    "status": "retired",
     "tracked": false
   }
 ]

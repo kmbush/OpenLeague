@@ -37,8 +37,12 @@ const FILTERS: { key: StatusFilter; label: string }[] = [
   { key: 'all', label: 'All' },
   { key: 'active', label: 'Active' },
   { key: 'retired', label: 'Retired' },
-  { key: 'removed', label: 'Removed' },
 ]
+
+const COMMISH_LABEL: Record<string, string> = {
+  commissioner: 'Commissioner',
+  'co-commissioner': 'Co-Commissioner',
+}
 
 // --- sortable columns ------------------------------------------------------
 
@@ -274,6 +278,17 @@ export default function Roster() {
                         <span className="roster__manager">{c.manager.display_name}</span>
                         {c.championships > 0 && (
                           <TrophyRow count={c.championships} size={13} />
+                        )}
+                        {c.manager.commissioner_role && (
+                          <span
+                            className={`commish commish--${
+                              c.manager.commissioner_role === 'commissioner'
+                                ? 'lead'
+                                : 'co'
+                            }`}
+                          >
+                            {COMMISH_LABEL[c.manager.commissioner_role]}
+                          </span>
                         )}
                       </span>
                     </td>

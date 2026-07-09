@@ -5,6 +5,7 @@
 // ---------------------------------------------------------------------------
 
 import type {
+  CommissionerRole,
   League,
   Manager,
   ManagerStatus,
@@ -18,7 +19,12 @@ import type {
 /** field -> human-readable message. An empty object means "valid". */
 export type Errors = Record<string, string>
 
-export const MANAGER_STATUSES: ManagerStatus[] = ['active', 'retired', 'removed']
+export const MANAGER_STATUSES: ManagerStatus[] = ['active', 'retired']
+
+export const COMMISSIONER_ROLES: CommissionerRole[] = [
+  'commissioner',
+  'co-commissioner',
+]
 
 export const TIMELINE_CATEGORIES: TimelineCategory[] = [
   'platform',
@@ -135,6 +141,9 @@ export function validateManagers(
 ): Errors[] {
   const { min, max } = yearBounds(league)
   const dupIds = duplicates(managers.map((m) => m.id.trim()))
+  const commissionerCount = managers.filter(
+    (m) => m.commissioner_role === 'commissioner',
+  ).length
   return managers.map((m) => {
     const e: Errors = {}
     if (!filled(m.id)) e.id = 'ID is required.'
@@ -154,6 +163,15 @@ export function validateManagers(
     }
 
     if (!MANAGER_STATUSES.includes(m.status)) e.status = 'Select a status.'
+
+    if (
+      m.commissioner_role != null &&
+      !COMMISSIONER_ROLES.includes(m.commissioner_role)
+    ) {
+      e.commissioner_role = 'Invalid role.'
+    } else if (m.commissioner_role === 'commissioner' && commissionerCount > 1) {
+      e.commissioner_role = 'Only one manager can be the commissioner.'
+    }
     return e
   })
 }

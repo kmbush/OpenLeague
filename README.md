@@ -166,7 +166,8 @@ An array of everyone who has ever managed a team.
 | `avatar_url` | string \| null | Avatar image URL; `null` falls back gracefully |
 | `join_year` | number | First season |
 | `leave_year` | number \| null | Last season; `null` means still active ("present") |
-| `status` | string | One of `active`, `retired`, `removed` |
+| `status` | string | One of `active`, `retired` |
+| `commissioner_role` | string (optional) | `commissioner` or `co-commissioner`. Shown as a label on the roster. Omit for regular managers. At most one `commissioner`; any number of `co-commissioner`s. |
 | `tracked` | boolean (optional) | Defaults to `true`. Set `false` for early-era "departed" managers you want **counted** in all-time totals and the prize pool but kept **out** of the detailed Roster and Finances tables. Lets you show a curated roster while the headline counts still reflect everyone. |
 
 ```json
@@ -179,6 +180,7 @@ An array of everyone who has ever managed a team.
     "join_year": 2015,
     "leave_year": null,
     "status": "active",
+    "commissioner_role": "commissioner",
     "tracked": true
   }
 ]

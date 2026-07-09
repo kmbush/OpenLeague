@@ -39,7 +39,10 @@ export interface TimelineEvent {
   category: TimelineCategory
 }
 
-export type ManagerStatus = 'active' | 'retired' | 'removed'
+export type ManagerStatus = 'active' | 'retired'
+
+/** Optional league role shown as a label on the roster. */
+export type CommissionerRole = 'commissioner' | 'co-commissioner'
 
 export interface Manager {
   id: string
@@ -52,6 +55,12 @@ export interface Manager {
   /** null / absent means still active ("present"). */
   leave_year?: number | null
   status: ManagerStatus
+  /**
+   * Optional league role. Rendered as a label on the roster. Leave unset for
+   * regular managers. One manager is typically the `commissioner`; any number
+   * may be `co-commissioner`.
+   */
+  commissioner_role?: CommissionerRole
   /**
    * Whether this manager appears in the featured roster / P&L tables.
    * Defaults to true when absent. Set false for early-era "departed" managers

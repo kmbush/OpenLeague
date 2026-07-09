@@ -1,8 +1,13 @@
 import { PageHeader } from '@/components/Card'
-import type { Manager, ManagerStatus } from '@/lib/types'
+import type { CommissionerRole, Manager, ManagerStatus } from '@/lib/types'
 import { useEntity, useReadEntity } from './useEntity'
 import { CellError, LoadGate, SaveBar, numValue, parseNum } from './components'
-import { MANAGER_STATUSES, anyErrors, validateManagers } from './validation'
+import {
+  COMMISSIONER_ROLES,
+  MANAGER_STATUSES,
+  anyErrors,
+  validateManagers,
+} from './validation'
 
 function blankManager(count: number): Manager {
   return {
@@ -50,6 +55,7 @@ export default function ManagersEditor() {
               <th>Join</th>
               <th>Leave</th>
               <th>Status</th>
+              <th>Role</th>
               <th aria-label="Row actions" />
             </tr>
           </thead>
@@ -131,6 +137,28 @@ export default function ManagersEditor() {
                     </select>
                   </td>
                   <td>
+                    <select
+                      className="admin-input"
+                      value={m.commissioner_role ?? ''}
+                      onChange={(ev) =>
+                        patch(i, {
+                          commissioner_role:
+                            (ev.target.value || undefined) as
+                              | CommissionerRole
+                              | undefined,
+                        })
+                      }
+                    >
+                      <option value="">—</option>
+                      {COMMISSIONER_ROLES.map((r) => (
+                        <option key={r} value={r}>
+                          {r}
+                        </option>
+                      ))}
+                    </select>
+                    <CellError message={e.commissioner_role} />
+                  </td>
+                  <td>
                     <button
                       type="button"
                       className="admin-btn admin-btn--danger admin-btn--sm"
@@ -144,7 +172,7 @@ export default function ManagersEditor() {
             })}
             {draft.length === 0 && (
               <tr>
-                <td colSpan={8} className="admin-muted admin-empty">
+                <td colSpan={9} className="admin-muted admin-empty">
                   No managers yet — add the first one.
                 </td>
               </tr>

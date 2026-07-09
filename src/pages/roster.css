@@ -293,3 +293,28 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Commissioner / co-commissioner label shown beside the manager name. */
+.commish {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.commish--lead {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+  border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+.commish--co {
+  color: var(--text-mid);
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--border-strong);
+}
