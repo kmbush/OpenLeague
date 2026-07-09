@@ -8,9 +8,9 @@
 # Short identifier used in resource names and tags.
 # project_name = "openleague"
 
-# Region for the S3 origin bucket. CloudFront is global and ACM certs are
-# always created in us-east-1 regardless of this value.
-# aws_region = "us-east-1"
+# Region for the S3 origin bucket (defaults to us-west-2). CloudFront is global
+# and ACM certs are always created in us-east-1 regardless of this value.
+# aws_region = "us-west-2"
 
 # Explicit bucket name. Leave unset to auto-derive a globally-unique name
 # (project_name + random suffix). S3 bucket names are globally unique, so if

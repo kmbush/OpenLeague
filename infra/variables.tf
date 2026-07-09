@@ -12,7 +12,7 @@ variable "project_name" {
 variable "aws_region" {
   description = "AWS region for the S3 origin bucket. CloudFront is global; ACM certs are always created in us-east-1."
   type        = string
-  default     = "us-east-1"
+  default     = "us-west-2"
 }
 
 variable "bucket_name" {
