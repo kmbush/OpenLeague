@@ -1,0 +1,51 @@
+[
+  {
+    "id": "evt_01",
+    "year": 2015,
+    "title": "The First Kickoff",
+    "description": "Eight managers, a $50 buy-in, and a hand-drawn bracket on ESPN Fantasy.",
+    "category": "founding"
+  },
+  {
+    "id": "evt_02",
+    "year": 2017,
+    "title": "The Expansion",
+    "description": "League grows to ten teams and forms its first trade-veto committee.",
+    "category": "rule"
+  },
+  {
+    "id": "evt_03",
+    "year": 2018,
+    "title": "Platform Jump",
+    "description": "Migrated from ESPN to Sleeper for better trade tools and a group chat that never sleeps.",
+    "category": "platform"
+  },
+  {
+    "id": "evt_04",
+    "year": 2019,
+    "title": "The Sacko is Born",
+    "description": "Last place earns the Sacko — a traveling trophy nobody wants and everyone remembers.",
+    "category": "milestone"
+  },
+  {
+    "id": "evt_05",
+    "year": 2020,
+    "title": "Stakes Doubled",
+    "description": "Buy-in raised to $100 after a record payout season and a very public bidding war.",
+    "category": "rule"
+  },
+  {
+    "id": "evt_06",
+    "year": 2022,
+    "title": "Dynasty Era",
+    "description": "Converted to a keeper/dynasty format with an annual rookie draft.",
+    "category": "rule"
+  },
+  {
+    "id": "evt_07",
+    "year": 2024,
+    "title": "The Ten-Year Banner",
+    "description": "Buy-in set to $150 and the permanent digital record book goes live.",
+    "category": "milestone"
+  }
+]

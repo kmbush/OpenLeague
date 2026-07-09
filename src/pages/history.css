@@ -1,0 +1,383 @@
+/* ===========================================================================
+   History — "Glory & Infamy"
+   A cyan Champion Wall (banners) beside a red/ash Sacko Wall (infamy), each
+   with its own engraved diagonal texture, plus the season-by-season ledger.
+   Brand-derived tints use color-mix() against the theme tokens so both walls
+   re-tint if the league theme changes; neutral chrome rgba is left literal.
+   =========================================================================== */
+
+.history {
+  padding-bottom: var(--space-8);
+}
+
+/* --- page head ------------------------------------------------------------ */
+.history__head {
+  padding: var(--space-7) 0 var(--space-6);
+}
+.history__head h1 {
+  margin-top: 14px;
+}
+.history__subtitle {
+  margin-top: 14px;
+  max-width: 560px;
+  color: var(--text-mid);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.history__empty {
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text-mid);
+}
+
+/* --- walls layout --------------------------------------------------------- */
+.walls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 22px;
+  padding-bottom: 44px;
+}
+
+.wall {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.wall__texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Champion wall — cyan glory, faint fine engraving. */
+.wall--champ {
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-primary) 6%, transparent),
+    rgba(255, 255, 255, 0.012)
+  );
+}
+.wall--champ .wall__texture {
+  background-image: repeating-linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.018) 0 2px,
+    transparent 2px 22px
+  );
+}
+
+/* Sacko wall — red/ash infamy, grittier steeper hatch over a darker base. */
+.wall--sacko {
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 22%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-secondary) 5%, transparent),
+    rgba(255, 255, 255, 0.01)
+  );
+}
+.wall--sacko .wall__texture {
+  background-image: repeating-linear-gradient(
+    65deg,
+    rgba(0, 0, 0, 0.14) 0 3px,
+    transparent 3px 16px
+  );
+}
+
+/* --- wall header ---------------------------------------------------------- */
+.wall__head {
+  position: relative;
+  padding: 26px 26px 22px;
+}
+.wall--champ .wall__head {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+.wall--sacko .wall__head {
+  border-bottom: 1px solid color-mix(in srgb, var(--color-secondary) 16%, transparent);
+}
+
+.wall__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.wall__title h2 {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+.wall--sacko .wall__title h2 {
+  color: #f0d9d4;
+}
+
+.wall__icon {
+  color: var(--color-primary);
+  filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--color-primary) 50%, transparent));
+}
+
+.wall__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--color-secondary);
+  color: var(--color-secondary);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.wall__sub {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.wall--champ .wall__sub {
+  color: #7fa9a4;
+}
+.wall--sacko .wall__sub {
+  color: #a98a83;
+}
+
+/* --- leaderboard chips ---------------------------------------------------- */
+.wall__leaders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 10px;
+  border-radius: 100px;
+}
+.chip__count {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+.chip__name {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.chip--champ {
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+.chip--champ .chip__count {
+  color: var(--color-primary);
+}
+.chip--champ .chip__name {
+  color: #dbe7e3;
+}
+.chip--sacko {
+  background: color-mix(in srgb, var(--color-secondary) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 20%, transparent);
+}
+.chip--sacko .chip__count {
+  color: var(--color-secondary);
+}
+.chip--sacko .chip__name {
+  color: #e7d3ce;
+}
+
+/* --- plaque grid ---------------------------------------------------------- */
+.wall__grid {
+  position: relative;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  gap: 12px;
+}
+
+.plaque {
+  padding: 16px 14px;
+  border-radius: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.plaque__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.plaque__year {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+.plaque__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.15;
+}
+.plaque__team {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+/* Champion plaque — cyan gradient, inset top highlight, glowing hover. */
+.plaque--champ {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-primary) 12%, transparent),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.plaque--champ:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 12px 30px -10px color-mix(in srgb, var(--color-primary) 50%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-color: color-mix(in srgb, var(--color-primary) 50%, transparent);
+}
+.plaque--champ .plaque__year {
+  color: var(--color-primary);
+}
+.plaque--champ .plaque__mark {
+  color: var(--color-primary);
+}
+.plaque--champ .plaque__team {
+  color: #7fa9a4;
+}
+
+/* Sacko plaque — red over a dark base, warm off-white name, no glow. */
+.plaque--sacko {
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--color-secondary) 9%, transparent),
+    rgba(0, 0, 0, 0.14)
+  );
+  border: 1px solid color-mix(in srgb, var(--color-secondary) 20%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+.plaque--sacko:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-secondary) 45%, transparent);
+}
+.plaque--sacko .plaque__year {
+  color: var(--color-secondary);
+}
+.plaque--sacko .plaque__tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #a98a83;
+}
+.plaque--sacko .plaque__name {
+  color: #e7d3ce;
+}
+.plaque--sacko .plaque__team {
+  color: #a98a83;
+}
+
+/* --- season table --------------------------------------------------------- */
+.history__section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.history__section-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-low);
+}
+
+.season-wrap {
+  background: rgba(255, 255, 255, 0.012);
+}
+.season-table {
+  min-width: 860px;
+}
+.season-table__year {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-high);
+}
+.season-table__champ {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-high);
+}
+.season-table__trophy {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+.season-table__sacko {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 13.5px;
+  color: #c99b93;
+}
+.season-table__pool {
+  color: var(--text-high);
+  font-weight: 600;
+}
+.season-table__payout {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-mid);
+}
+
+.plat-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+.plat-pill--neutral {
+  color: var(--text-value);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.plat-pill--cyan {
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 28%, transparent);
+}
+
+/* --- responsive ----------------------------------------------------------- */
+@media (max-width: 720px) {
+  .walls {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .wall__head {
+    padding: 20px 18px 18px;
+  }
+  .wall__grid {
+    padding: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 10px;
+  }
+  .wall__title {
+    flex-wrap: wrap;
+  }
+  .wall__sub {
+    /* Free the sub to wrap under the title on narrow phones. */
+    margin-left: 0;
+    flex-basis: 100%;
+  }
+  .history__head {
+    padding: var(--space-6) 0 var(--space-5);
+  }
+}

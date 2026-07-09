@@ -1,0 +1,241 @@
+import { data, getManagerName } from '@/lib/data'
+import {
+  championLeaderboard,
+  sackoLeaderboard,
+  type LeaderboardEntry,
+} from '@/lib/stats'
+import type { Season } from '@/lib/types'
+import './history.css'
+
+// --- team names for plaque subtitles (not in the data model) ---------------
+// Keyed by manager display_name. Returns "" for unknown managers.
+const TEAMS: Record<string, string> = {
+  'Marcus D.': 'Cedar Creek FC',
+  'Tyler B.': 'Palouse Panthers',
+  'Ethan R.': 'Ridgeline RB',
+  'Priya N.': 'Riverside Rovers',
+  'DeShawn W.': 'Hoopfest Heroes',
+  'Sam K.': 'Manito Monarchs',
+  'Greg P.': 'Perpetual Rebuild',
+  'Jordan M.': 'Couch Potatoes',
+  'Nick F.': 'The Ghosts',
+  'Brian T.': 'Bench Warmers',
+}
+
+function teamFor(displayName: string): string {
+  return TEAMS[displayName] ?? ''
+}
+
+// --- formatting helpers ----------------------------------------------------
+
+/** 1 -> "1st", 2 -> "2nd", 3 -> "3rd". */
+function ordinal(n: number): string {
+  const mod100 = n % 100
+  const suffix =
+    mod100 >= 11 && mod100 <= 13
+      ? 'th'
+      : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th')
+  return `${n}${suffix}`
+}
+
+/** Total dollars distributed for a season. */
+function poolOf(season: Season): number {
+  return Object.values(season.payout_structure).reduce((s, v) => s + v, 0)
+}
+
+/** "1st $460 · 2nd $240 · 3rd $70" — positions ascending. */
+function payoutBreakdown(season: Season): string {
+  return Object.entries(season.payout_structure)
+    .map(([pos, amt]) => ({ pos: Number(pos), amt }))
+    .sort((a, b) => a.pos - b.pos)
+    .map((e) => `${ordinal(e.pos)} $${e.amt.toLocaleString()}`)
+    .join(' · ')
+}
+
+/** Platform chip tone: Sleeper reads cyan, everything else neutral. */
+function platformTone(platform: string): 'cyan' | 'neutral' {
+  return platform.toLowerCase() === 'sleeper' ? 'cyan' : 'neutral'
+}
+
+// --- icons -----------------------------------------------------------------
+
+function TrophyIcon({ size = 12, className }: { size?: number; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" className={className}>
+      <path d="M6 3h12v2h3v3a4 4 0 0 1-4 4h-.5a6 6 0 0 1-3.5 3.3V19h3.5v2H7.5v-2H11v-3.7A6 6 0 0 1 7.5 12H7a4 4 0 0 1-4-4V5h3V3zm0 4H5v1a2 2 0 0 0 1 1.72V7zm12 0v2.72A2 2 0 0 0 19 8V7h-1z" />
+    </svg>
+  )
+}
+
+// --- leaderboard chips -----------------------------------------------------
+
+function Leaders({ entries, tone }: { entries: LeaderboardEntry[]; tone: 'champ' | 'sacko' }) {
+  return (
+    <div className="wall__leaders">
+      {entries.map((e) => (
+        <span key={e.manager.id} className={`chip chip--${tone}`}>
+          <span className="chip__count">{e.count}×</span>
+          <span className="chip__name">{e.manager.display_name}</span>
+        </span>
+      ))}
+    </div>
+  )
+}
+
+// --- year plaques ----------------------------------------------------------
+
+function Plaque({
+  year,
+  name,
+  team,
+  tone,
+}: {
+  year: number
+  name: string
+  team: string
+  tone: 'champ' | 'sacko'
+}) {
+  return (
+    <div className={`plaque plaque--${tone}`}>
+      <div className="plaque__top">
+        <span className="plaque__year">{year}</span>
+        {tone === 'champ' ? (
+          <TrophyIcon size={12} className="plaque__mark" />
+        ) : (
+          <span className="plaque__tag">LAST</span>
+        )}
+      </div>
+      <div className="plaque__name">{name}</div>
+      {team && <div className="plaque__team">{team}</div>}
+    </div>
+  )
+}
+
+export default function History() {
+  const champions = championLeaderboard(data)
+  const sackos = sackoLeaderboard(data)
+  const seasonsAsc = data.seasons // sorted ascending by data.ts
+  const seasonsDesc = [...data.seasons].sort((a, b) => b.year - a.year)
+  const platformCount = new Set(data.seasons.map((s) => s.platform)).size
+  const hasSeasons = seasonsAsc.length > 0
+
+  return (
+    <div className="history rise">
+      <header className="history__head">
+        <div className="kicker kicker--accent">// League history</div>
+        <h1>Glory &amp; Infamy</h1>
+        <p className="history__subtitle">
+          Every banner raised and every Sacko earned. {seasonsAsc.length} seasons on the wall
+          — one you want your name on, one you don&rsquo;t.
+        </p>
+      </header>
+
+      {!hasSeasons ? (
+        <p className="history__empty">
+          No seasons on the wall yet. Play a season and someone gets a banner — someone gets the Sacko.
+        </p>
+      ) : (
+        <>
+          <section className="walls">
+            {/* CHAMPION WALL */}
+            <div className="wall wall--champ">
+              <div className="wall__texture" aria-hidden="true" />
+              <div className="wall__head">
+                <div className="wall__title">
+                  <TrophyIcon size={22} className="wall__icon" />
+                  <h2>Champion Wall</h2>
+                  <span className="wall__sub">
+                    {champions.length} champions · {seasonsAsc.length} banners
+                  </span>
+                </div>
+                <Leaders entries={champions} tone="champ" />
+              </div>
+              <div className="wall__grid">
+                {seasonsAsc.map((s) => {
+                  const name = getManagerName(s.champion_manager_id)
+                  return (
+                    <Plaque key={s.year} year={s.year} name={name} team={teamFor(name)} tone="champ" />
+                  )
+                })}
+              </div>
+            </div>
+
+            {/* SACKO WALL */}
+            <div className="wall wall--sacko">
+              <div className="wall__texture" aria-hidden="true" />
+              <div className="wall__head">
+                <div className="wall__title">
+                  <span className="wall__badge">L</span>
+                  <h2>Sacko Wall</h2>
+                  <span className="wall__sub">the wall nobody wants</span>
+                </div>
+                <Leaders entries={sackos} tone="sacko" />
+              </div>
+              <div className="wall__grid">
+                {seasonsAsc.map((s) => {
+                  const name = getManagerName(s.last_place_manager_id)
+                  return (
+                    <Plaque key={s.year} year={s.year} name={name} team={teamFor(name)} tone="sacko" />
+                  )
+                })}
+              </div>
+            </div>
+          </section>
+
+          <section className="history__table-section">
+            <div className="history__section-head">
+              <h2>Season by Season</h2>
+              <span className="history__section-sub">
+                {seasonsAsc.length} seasons · {platformCount}{' '}
+                {platformCount === 1 ? 'platform' : 'platforms'}
+              </span>
+            </div>
+            <div className="table-wrap season-wrap">
+              <table className="data-table season-table">
+                <thead>
+                  <tr>
+                    <th>Season</th>
+                    <th>Champion</th>
+                    <th>Sacko</th>
+                    <th>Platform</th>
+                    <th className="is-numeric">Buy-in</th>
+                    <th className="is-numeric">Pool</th>
+                    <th>Payout breakdown</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {seasonsDesc.map((s) => {
+                    const champ = getManagerName(s.champion_manager_id)
+                    const sacko = getManagerName(s.last_place_manager_id)
+                    return (
+                      <tr key={s.year}>
+                        <td className="season-table__year">{s.year}</td>
+                        <td>
+                          <span className="season-table__champ">
+                            <TrophyIcon size={12} className="season-table__trophy" />
+                            {champ}
+                          </span>
+                        </td>
+                        <td className="season-table__sacko">{sacko}</td>
+                        <td>
+                          <span className={`plat-pill plat-pill--${platformTone(s.platform)}`}>
+                            {s.platform}
+                          </span>
+                        </td>
+                        <td className="is-numeric">${s.buy_in}</td>
+                        <td className="is-numeric season-table__pool">
+                          ${poolOf(s).toLocaleString()}
+                        </td>
+                        <td className="season-table__payout">{payoutBreakdown(s)}</td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </>
+      )}
+    </div>
+  )
+}

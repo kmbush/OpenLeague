@@ -1,0 +1,130 @@
+[
+  {
+    "year": 2015,
+    "platform": "ESPN",
+    "buy_in": 50,
+    "payout_structure": {
+      "1": 280,
+      "2": 120
+    },
+    "champion_manager_id": "mgr_01",
+    "last_place_manager_id": "mgr_08"
+  },
+  {
+    "year": 2016,
+    "platform": "ESPN",
+    "buy_in": 50,
+    "payout_structure": {
+      "1": 280,
+      "2": 120
+    },
+    "champion_manager_id": "mgr_03",
+    "last_place_manager_id": "mgr_08"
+  },
+  {
+    "year": 2017,
+    "platform": "ESPN",
+    "buy_in": 50,
+    "payout_structure": {
+      "1": 350,
+      "2": 150
+    },
+    "champion_manager_id": "mgr_01",
+    "last_place_manager_id": "mgr_09"
+  },
+  {
+    "year": 2018,
+    "platform": "Sleeper",
+    "buy_in": 75,
+    "payout_structure": {
+      "1": 500,
+      "2": 250
+    },
+    "champion_manager_id": "mgr_04",
+    "last_place_manager_id": "mgr_10"
+  },
+  {
+    "year": 2019,
+    "platform": "Sleeper",
+    "buy_in": 75,
+    "payout_structure": {
+      "1": 475,
+      "2": 200,
+      "3": 75
+    },
+    "champion_manager_id": "mgr_02",
+    "last_place_manager_id": "mgr_08"
+  },
+  {
+    "year": 2020,
+    "platform": "Sleeper",
+    "buy_in": 100,
+    "payout_structure": {
+      "1": 650,
+      "2": 250,
+      "3": 100
+    },
+    "champion_manager_id": "mgr_03",
+    "last_place_manager_id": "mgr_09"
+  },
+  {
+    "year": 2021,
+    "platform": "Sleeper",
+    "buy_in": 100,
+    "payout_structure": {
+      "1": 650,
+      "2": 250,
+      "3": 100
+    },
+    "champion_manager_id": "mgr_01",
+    "last_place_manager_id": "mgr_07"
+  },
+  {
+    "year": 2022,
+    "platform": "Sleeper",
+    "buy_in": 100,
+    "payout_structure": {
+      "1": 800,
+      "2": 300,
+      "3": 100
+    },
+    "champion_manager_id": "mgr_05",
+    "last_place_manager_id": "mgr_10"
+  },
+  {
+    "year": 2023,
+    "platform": "Sleeper",
+    "buy_in": 125,
+    "payout_structure": {
+      "1": 1000,
+      "2": 400,
+      "3": 100
+    },
+    "champion_manager_id": "mgr_02",
+    "last_place_manager_id": "mgr_09"
+  },
+  {
+    "year": 2024,
+    "platform": "Sleeper",
+    "buy_in": 150,
+    "payout_structure": {
+      "1": 1000,
+      "2": 400,
+      "3": 100
+    },
+    "champion_manager_id": "mgr_04",
+    "last_place_manager_id": "mgr_07"
+  },
+  {
+    "year": 2025,
+    "platform": "Sleeper",
+    "buy_in": 150,
+    "payout_structure": {
+      "1": 1000,
+      "2": 400,
+      "3": 100
+    },
+    "champion_manager_id": "mgr_06",
+    "last_place_manager_id": "mgr_08"
+  }
+]

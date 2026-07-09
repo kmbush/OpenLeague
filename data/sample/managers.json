@@ -1,0 +1,162 @@
+[
+  {
+    "id": "mgr_01",
+    "display_name": "Marcus D.",
+    "legal_name": "Marcus Diaz",
+    "avatar_url": null,
+    "join_year": 2015,
+    "leave_year": null,
+    "status": "active",
+    "tracked": true
+  },
+  {
+    "id": "mgr_02",
+    "display_name": "Priya N.",
+    "legal_name": "Priya Nair",
+    "avatar_url": null,
+    "join_year": 2017,
+    "leave_year": null,
+    "status": "active",
+    "tracked": true
+  },
+  {
+    "id": "mgr_03",
+    "display_name": "Tyler B.",
+    "legal_name": "Tyler Brooks",
+    "avatar_url": null,
+    "join_year": 2015,
+    "leave_year": null,
+    "status": "active",
+    "tracked": true
+  },
+  {
+    "id": "mgr_04",
+    "display_name": "Ethan R.",
+    "legal_name": "Ethan Russo",
+    "avatar_url": null,
+    "join_year": 2015,
+    "leave_year": null,
+    "status": "active",
+    "tracked": true
+  },
+  {
+    "id": "mgr_05",
+    "display_name": "DeShawn W.",
+    "legal_name": "DeShawn Williams",
+    "avatar_url": null,
+    "join_year": 2019,
+    "leave_year": null,
+    "status": "active",
+    "tracked": true
+  },
+  {
+    "id": "mgr_06",
+    "display_name": "Sam K.",
+    "legal_name": "Sam Kim",
+    "avatar_url": null,
+    "join_year": 2020,
+    "leave_year": null,
+    "status": "active",
+    "tracked": true
+  },
+  {
+    "id": "mgr_07",
+    "display_name": "Brian T.",
+    "legal_name": "Brian Tanaka",
+    "avatar_url": null,
+    "join_year": 2018,
+    "leave_year": null,
+    "status": "active",
+    "tracked": true
+  },
+  {
+    "id": "mgr_08",
+    "display_name": "Greg P.",
+    "legal_name": "Greg Patel",
+    "avatar_url": null,
+    "join_year": 2015,
+    "leave_year": null,
+    "status": "active",
+    "tracked": true
+  },
+  {
+    "id": "mgr_09",
+    "display_name": "Jordan M.",
+    "legal_name": "Jordan Mercer",
+    "avatar_url": null,
+    "join_year": 2015,
+    "leave_year": 2023,
+    "status": "retired",
+    "tracked": true
+  },
+  {
+    "id": "mgr_10",
+    "display_name": "Nick F.",
+    "legal_name": "Nick Ferraro",
+    "avatar_url": null,
+    "join_year": 2016,
+    "leave_year": 2022,
+    "status": "removed",
+    "tracked": true
+  },
+  {
+    "id": "dep_01",
+    "display_name": "Aaron H.",
+    "legal_name": "Aaron Holt",
+    "avatar_url": null,
+    "join_year": 2015,
+    "leave_year": 2019,
+    "status": "retired",
+    "tracked": false
+  },
+  {
+    "id": "dep_02",
+    "display_name": "Carlos M.",
+    "legal_name": "Carlos Mendez",
+    "avatar_url": null,
+    "join_year": 2015,
+    "leave_year": 2018,
+    "status": "removed",
+    "tracked": false
+  },
+  {
+    "id": "dep_03",
+    "display_name": "Derek S.",
+    "legal_name": "Derek Sullivan",
+    "avatar_url": null,
+    "join_year": 2015,
+    "leave_year": 2017,
+    "status": "retired",
+    "tracked": false
+  },
+  {
+    "id": "dep_04",
+    "display_name": "Omar B.",
+    "legal_name": "Omar Bishop",
+    "avatar_url": null,
+    "join_year": 2022,
+    "leave_year": 2025,
+    "status": "retired",
+    "tracked": false
+  },
+  {
+    "id": "dep_05",
+    "display_name": "Wes L.",
+    "legal_name": "Wesley Lang",
+    "avatar_url": null,
+    "join_year": 2022,
+    "leave_year": 2025,
+    "status": "removed",
+    "tracked": false
+  },
+  {
+    "id": "dep_06",
+    "display_name": "Trent A.",
+    "legal_name": "Trent Alvarez",
+    "avatar_url": null,
+    "join_year": 2023,
+    "leave_year": 2023,
+    "status": "removed",
+    "tracked": false
+  }
+]

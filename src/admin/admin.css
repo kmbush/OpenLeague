@@ -1,0 +1,432 @@
+/* =========================================================================
+   Admin interface — dev-only. Reuses the site's design tokens (var(--*))
+   from styles/global.css so it matches the dark evergreen look. No brand
+   hexes are hardcoded here.
+   ========================================================================= */
+
+.admin {
+  min-height: 100vh;
+}
+
+.admin-banner {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: var(--space-2) var(--space-5);
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--color-secondary-soft);
+  border-bottom: 1px solid var(--border-strong);
+}
+.admin-banner code {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-accent);
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: start;
+}
+
+/* --- Sidebar ------------------------------------------------------------- */
+.admin-sidebar {
+  position: sticky;
+  top: 37px; /* below the banner */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: calc(100vh - 37px);
+  padding: var(--space-5) var(--space-3);
+  border-right: 1px solid var(--border);
+  background: var(--surface);
+}
+.admin-sidebar__brand {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0 var(--space-3) var(--space-3);
+  color: var(--text);
+}
+.admin-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.admin-navlink {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font-size: 0.925rem;
+  font-weight: 500;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.admin-navlink:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.admin-navlink.is-active {
+  color: var(--text);
+  background: var(--color-primary-soft);
+}
+.admin-sidebar__exit {
+  margin-top: auto;
+  padding: var(--space-2) var(--space-3);
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+/* --- Content ------------------------------------------------------------- */
+.admin-content {
+  padding: var(--space-6) var(--space-6) var(--space-8);
+  max-width: 1000px;
+}
+
+/* --- Forms --------------------------------------------------------------- */
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.admin-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.admin-form__row > .admin-field {
+  flex: 1 1 180px;
+}
+.admin-fieldset {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+.admin-fieldset legend {
+  padding: 0 var(--space-2);
+}
+
+.admin-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+.admin-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.admin-input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  transition: border-color 0.15s ease;
+}
+.admin-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+.admin-input--area {
+  resize: vertical;
+  min-height: 42px;
+  font-family: inherit;
+}
+.admin-input--year {
+  width: 100px;
+}
+.admin-input--id {
+  width: 130px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+.admin-input--hex {
+  font-family: var(--font-mono);
+}
+.admin-field--invalid .admin-input {
+  border-color: var(--negative);
+}
+
+.admin-hint {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+.admin-error {
+  font-size: 0.78rem;
+  color: var(--negative);
+}
+.admin-cell-error {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: var(--negative);
+}
+.admin-muted {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* --- Color picker -------------------------------------------------------- */
+.admin-color {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.admin-swatch {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+}
+.admin-color__picker {
+  width: 36px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* --- Tables -------------------------------------------------------------- */
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  margin-bottom: var(--space-4);
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.admin-table th,
+.admin-table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  vertical-align: top;
+}
+.admin-table thead th {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-strong);
+}
+.admin-table td {
+  border-bottom: 1px solid var(--border);
+}
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.admin-empty {
+  text-align: center;
+  padding: var(--space-5);
+}
+
+/* --- Cards (seasons) ----------------------------------------------------- */
+.admin-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.admin-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.admin-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-payouts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.admin-payout-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* --- Toolbar ------------------------------------------------------------- */
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+.admin-toolbar .admin-label {
+  margin: 0;
+}
+
+/* --- Buttons ------------------------------------------------------------- */
+.admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+.admin-btn:hover:not(:disabled) {
+  background: var(--surface-raised);
+}
+.admin-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.admin-btn--sm {
+  padding: 3px var(--space-2);
+  font-size: 0.78rem;
+}
+.admin-btn--primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--bg);
+}
+.admin-btn--primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-primary) 85%, white);
+}
+.admin-btn--ghost {
+  background: transparent;
+}
+.admin-btn--danger {
+  color: var(--negative);
+  border-color: color-mix(in srgb, var(--negative) 40%, transparent);
+  background: transparent;
+}
+.admin-btn--danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--negative) 15%, transparent);
+}
+
+/* --- Save bar ------------------------------------------------------------ */
+.admin-savebar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.admin-savebar__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1 1 auto;
+}
+.admin-savebar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.admin-savebar__foot {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.admin-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-2);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+.admin-tag--dirty {
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-color: color-mix(in srgb, var(--color-accent) 34%, transparent);
+}
+.admin-tag--ok {
+  color: var(--positive);
+  background: color-mix(in srgb, var(--positive) 14%, transparent);
+  border-color: color-mix(in srgb, var(--positive) 30%, transparent);
+}
+.admin-tag--error {
+  color: var(--negative);
+  background: color-mix(in srgb, var(--negative) 14%, transparent);
+  border-color: color-mix(in srgb, var(--negative) 30%, transparent);
+}
+
+/* --- JSON preview -------------------------------------------------------- */
+.admin-preview summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  user-select: none;
+}
+.admin-preview[open] {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  right: 0;
+  width: min(560px, 90vw);
+  max-height: 50vh;
+  overflow: auto;
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+.admin-preview pre {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-muted);
+}
+
+/* --- Responsive ---------------------------------------------------------- */
+@media (max-width: 760px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .admin-sidebar__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .admin-sidebar__exit {
+    margin-top: 0;
+  }
+}

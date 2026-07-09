@@ -1,0 +1,992 @@
+[
+  {
+    "season_year": 2015,
+    "manager_id": "mgr_01",
+    "finish_position": 1,
+    "wins": 11,
+    "losses": 3,
+    "points_for": 1818.7,
+    "points_against": 1350.7
+  },
+  {
+    "season_year": 2015,
+    "manager_id": "mgr_04",
+    "finish_position": 2,
+    "wins": 10,
+    "losses": 4,
+    "points_for": 1762,
+    "points_against": 1390
+  },
+  {
+    "season_year": 2015,
+    "manager_id": "mgr_03",
+    "finish_position": 3,
+    "wins": 9,
+    "losses": 5,
+    "points_for": 1688.7,
+    "points_against": 1446.6
+  },
+  {
+    "season_year": 2015,
+    "manager_id": "dep_01",
+    "finish_position": 4,
+    "wins": 8,
+    "losses": 6,
+    "points_for": 1613.4,
+    "points_against": 1499.4
+  },
+  {
+    "season_year": 2015,
+    "manager_id": "dep_02",
+    "finish_position": 5,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1586.9,
+    "points_against": 1599.9
+  },
+  {
+    "season_year": 2015,
+    "manager_id": "mgr_09",
+    "finish_position": 6,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1506.4,
+    "points_against": 1647.5
+  },
+  {
+    "season_year": 2015,
+    "manager_id": "dep_03",
+    "finish_position": 7,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1427.6,
+    "points_against": 1700.7
+  },
+  {
+    "season_year": 2015,
+    "manager_id": "mgr_08",
+    "finish_position": 8,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1350.9,
+    "points_against": 1732
+  },
+  {
+    "season_year": 2016,
+    "manager_id": "mgr_03",
+    "finish_position": 1,
+    "wins": 11,
+    "losses": 3,
+    "points_for": 1826.1,
+    "points_against": 1350.1
+  },
+  {
+    "season_year": 2016,
+    "manager_id": "dep_01",
+    "finish_position": 2,
+    "wins": 10,
+    "losses": 4,
+    "points_for": 1752.7,
+    "points_against": 1380.6
+  },
+  {
+    "season_year": 2016,
+    "manager_id": "mgr_01",
+    "finish_position": 3,
+    "wins": 9,
+    "losses": 5,
+    "points_for": 1679.5,
+    "points_against": 1434.5
+  },
+  {
+    "season_year": 2016,
+    "manager_id": "mgr_04",
+    "finish_position": 4,
+    "wins": 8,
+    "losses": 6,
+    "points_for": 1624.6,
+    "points_against": 1510.5
+  },
+  {
+    "season_year": 2016,
+    "manager_id": "dep_03",
+    "finish_position": 5,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1561.4,
+    "points_against": 1576.4
+  },
+  {
+    "season_year": 2016,
+    "manager_id": "mgr_09",
+    "finish_position": 6,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1509,
+    "points_against": 1651
+  },
+  {
+    "season_year": 2016,
+    "manager_id": "mgr_10",
+    "finish_position": 7,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1452.7,
+    "points_against": 1726.8
+  },
+  {
+    "season_year": 2016,
+    "manager_id": "mgr_08",
+    "finish_position": 8,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1350.6,
+    "points_against": 1738.6
+  },
+  {
+    "season_year": 2017,
+    "manager_id": "mgr_01",
+    "finish_position": 1,
+    "wins": 11,
+    "losses": 3,
+    "points_for": 1884.7,
+    "points_against": 1383.7
+  },
+  {
+    "season_year": 2017,
+    "manager_id": "mgr_08",
+    "finish_position": 2,
+    "wins": 12,
+    "losses": 2,
+    "points_for": 1774.2,
+    "points_against": 1372.2
+  },
+  {
+    "season_year": 2017,
+    "manager_id": "mgr_02",
+    "finish_position": 3,
+    "wins": 9,
+    "losses": 5,
+    "points_for": 1753.3,
+    "points_against": 1453.3
+  },
+  {
+    "season_year": 2017,
+    "manager_id": "mgr_04",
+    "finish_position": 4,
+    "wins": 8,
+    "losses": 6,
+    "points_for": 1662.3,
+    "points_against": 1462.3
+  },
+  {
+    "season_year": 2017,
+    "manager_id": "mgr_03",
+    "finish_position": 5,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1613.6,
+    "points_against": 1514.6
+  },
+  {
+    "season_year": 2017,
+    "manager_id": "dep_01",
+    "finish_position": 6,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1553.4,
+    "points_against": 1553.4
+  },
+  {
+    "season_year": 2017,
+    "manager_id": "dep_02",
+    "finish_position": 7,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1534.2,
+    "points_against": 1633.2
+  },
+  {
+    "season_year": 2017,
+    "manager_id": "mgr_10",
+    "finish_position": 8,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1488.2,
+    "points_against": 1687.2
+  },
+  {
+    "season_year": 2017,
+    "manager_id": "dep_03",
+    "finish_position": 9,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1412.8,
+    "points_against": 1710.8
+  },
+  {
+    "season_year": 2017,
+    "manager_id": "mgr_09",
+    "finish_position": 10,
+    "wins": 3,
+    "losses": 11,
+    "points_for": 1376.5,
+    "points_against": 1775.5
+  },
+  {
+    "season_year": 2018,
+    "manager_id": "mgr_04",
+    "finish_position": 1,
+    "wins": 11,
+    "losses": 3,
+    "points_for": 1834.2,
+    "points_against": 1350.2
+  },
+  {
+    "season_year": 2018,
+    "manager_id": "mgr_01",
+    "finish_position": 2,
+    "wins": 10,
+    "losses": 4,
+    "points_for": 1770.4,
+    "points_against": 1370.4
+  },
+  {
+    "season_year": 2018,
+    "manager_id": "mgr_02",
+    "finish_position": 3,
+    "wins": 9,
+    "losses": 5,
+    "points_for": 1758.8,
+    "points_against": 1457.8
+  },
+  {
+    "season_year": 2018,
+    "manager_id": "mgr_03",
+    "finish_position": 4,
+    "wins": 8,
+    "losses": 6,
+    "points_for": 1655.2,
+    "points_against": 1453.2
+  },
+  {
+    "season_year": 2018,
+    "manager_id": "mgr_07",
+    "finish_position": 5,
+    "wins": 9,
+    "losses": 5,
+    "points_for": 1604.5,
+    "points_against": 1505.5
+  },
+  {
+    "season_year": 2018,
+    "manager_id": "mgr_09",
+    "finish_position": 6,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1584.3,
+    "points_against": 1584.3
+  },
+  {
+    "season_year": 2018,
+    "manager_id": "dep_01",
+    "finish_position": 7,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1486.6,
+    "points_against": 1585.6
+  },
+  {
+    "season_year": 2018,
+    "manager_id": "dep_02",
+    "finish_position": 8,
+    "wins": 5,
+    "losses": 9,
+    "points_for": 1473.6,
+    "points_against": 1673.6
+  },
+  {
+    "season_year": 2018,
+    "manager_id": "mgr_08",
+    "finish_position": 9,
+    "wins": 5,
+    "losses": 9,
+    "points_for": 1400.6,
+    "points_against": 1700.6
+  },
+  {
+    "season_year": 2018,
+    "manager_id": "mgr_10",
+    "finish_position": 10,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1350.1,
+    "points_against": 1721.1
+  },
+  {
+    "season_year": 2019,
+    "manager_id": "mgr_02",
+    "finish_position": 1,
+    "wins": 11,
+    "losses": 3,
+    "points_for": 1860.4,
+    "points_against": 1358.4
+  },
+  {
+    "season_year": 2019,
+    "manager_id": "mgr_01",
+    "finish_position": 2,
+    "wins": 10,
+    "losses": 4,
+    "points_for": 1762.7,
+    "points_against": 1362.7
+  },
+  {
+    "season_year": 2019,
+    "manager_id": "dep_01",
+    "finish_position": 3,
+    "wins": 9,
+    "losses": 5,
+    "points_for": 1716.4,
+    "points_against": 1414.4
+  },
+  {
+    "season_year": 2019,
+    "manager_id": "mgr_04",
+    "finish_position": 4,
+    "wins": 8,
+    "losses": 6,
+    "points_for": 1670.7,
+    "points_against": 1472.8
+  },
+  {
+    "season_year": 2019,
+    "manager_id": "mgr_05",
+    "finish_position": 5,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1638.6,
+    "points_against": 1536.6
+  },
+  {
+    "season_year": 2019,
+    "manager_id": "mgr_09",
+    "finish_position": 6,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1593.5,
+    "points_against": 1594.5
+  },
+  {
+    "season_year": 2019,
+    "manager_id": "mgr_10",
+    "finish_position": 7,
+    "wins": 8,
+    "losses": 6,
+    "points_for": 1549.6,
+    "points_against": 1650.6
+  },
+  {
+    "season_year": 2019,
+    "manager_id": "mgr_07",
+    "finish_position": 8,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1447.7,
+    "points_against": 1648.7
+  },
+  {
+    "season_year": 2019,
+    "manager_id": "mgr_03",
+    "finish_position": 9,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1387.6,
+    "points_against": 1686.6
+  },
+  {
+    "season_year": 2019,
+    "manager_id": "mgr_08",
+    "finish_position": 10,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1350.1,
+    "points_against": 1734.1
+  },
+  {
+    "season_year": 2020,
+    "manager_id": "mgr_03",
+    "finish_position": 1,
+    "wins": 11,
+    "losses": 3,
+    "points_for": 1850.8,
+    "points_against": 1350.8
+  },
+  {
+    "season_year": 2020,
+    "manager_id": "mgr_05",
+    "finish_position": 2,
+    "wins": 10,
+    "losses": 4,
+    "points_for": 1769.1,
+    "points_against": 1370.1
+  },
+  {
+    "season_year": 2020,
+    "manager_id": "mgr_07",
+    "finish_position": 3,
+    "wins": 11,
+    "losses": 3,
+    "points_for": 1744.9,
+    "points_against": 1445.9
+  },
+  {
+    "season_year": 2020,
+    "manager_id": "mgr_02",
+    "finish_position": 4,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1682.9,
+    "points_against": 1481
+  },
+  {
+    "season_year": 2020,
+    "manager_id": "mgr_04",
+    "finish_position": 5,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1632.4,
+    "points_against": 1532.4
+  },
+  {
+    "season_year": 2020,
+    "manager_id": "mgr_01",
+    "finish_position": 6,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1589.7,
+    "points_against": 1587.7
+  },
+  {
+    "season_year": 2020,
+    "manager_id": "mgr_06",
+    "finish_position": 7,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1494.6,
+    "points_against": 1595.5
+  },
+  {
+    "season_year": 2020,
+    "manager_id": "mgr_10",
+    "finish_position": 8,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1442.7,
+    "points_against": 1644.7
+  },
+  {
+    "season_year": 2020,
+    "manager_id": "mgr_08",
+    "finish_position": 9,
+    "wins": 5,
+    "losses": 9,
+    "points_for": 1420.8,
+    "points_against": 1722.8
+  },
+  {
+    "season_year": 2020,
+    "manager_id": "mgr_09",
+    "finish_position": 10,
+    "wins": 3,
+    "losses": 11,
+    "points_for": 1350.1,
+    "points_against": 1739.1
+  },
+  {
+    "season_year": 2021,
+    "manager_id": "mgr_01",
+    "finish_position": 1,
+    "wins": 11,
+    "losses": 3,
+    "points_for": 1853.3,
+    "points_against": 1355.3
+  },
+  {
+    "season_year": 2021,
+    "manager_id": "mgr_02",
+    "finish_position": 2,
+    "wins": 10,
+    "losses": 4,
+    "points_for": 1785.2,
+    "points_against": 1384.2
+  },
+  {
+    "season_year": 2021,
+    "manager_id": "mgr_03",
+    "finish_position": 3,
+    "wins": 9,
+    "losses": 5,
+    "points_for": 1730.3,
+    "points_against": 1429.3
+  },
+  {
+    "season_year": 2021,
+    "manager_id": "mgr_05",
+    "finish_position": 4,
+    "wins": 8,
+    "losses": 6,
+    "points_for": 1666.5,
+    "points_against": 1466.5
+  },
+  {
+    "season_year": 2021,
+    "manager_id": "mgr_04",
+    "finish_position": 5,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1642.7,
+    "points_against": 1542.7
+  },
+  {
+    "season_year": 2021,
+    "manager_id": "mgr_09",
+    "finish_position": 6,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1567.6,
+    "points_against": 1569.6
+  },
+  {
+    "season_year": 2021,
+    "manager_id": "mgr_06",
+    "finish_position": 7,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1486.1,
+    "points_against": 1587.1
+  },
+  {
+    "season_year": 2021,
+    "manager_id": "mgr_10",
+    "finish_position": 8,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1450.3,
+    "points_against": 1651.3
+  },
+  {
+    "season_year": 2021,
+    "manager_id": "mgr_08",
+    "finish_position": 9,
+    "wins": 5,
+    "losses": 9,
+    "points_for": 1416.3,
+    "points_against": 1715.3
+  },
+  {
+    "season_year": 2021,
+    "manager_id": "mgr_07",
+    "finish_position": 10,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1350.7,
+    "points_against": 1746.6
+  },
+  {
+    "season_year": 2022,
+    "manager_id": "mgr_05",
+    "finish_position": 1,
+    "wins": 11,
+    "losses": 3,
+    "points_for": 1838.1,
+    "points_against": 1350.1
+  },
+  {
+    "season_year": 2022,
+    "manager_id": "mgr_03",
+    "finish_position": 2,
+    "wins": 10,
+    "losses": 4,
+    "points_for": 1810.5,
+    "points_against": 1389.5
+  },
+  {
+    "season_year": 2022,
+    "manager_id": "dep_04",
+    "finish_position": 3,
+    "wins": 10,
+    "losses": 4,
+    "points_for": 1750.3,
+    "points_against": 1415.3
+  },
+  {
+    "season_year": 2022,
+    "manager_id": "mgr_02",
+    "finish_position": 4,
+    "wins": 8,
+    "losses": 6,
+    "points_for": 1713.7,
+    "points_against": 1460.7
+  },
+  {
+    "season_year": 2022,
+    "manager_id": "mgr_01",
+    "finish_position": 5,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1681,
+    "points_against": 1507
+  },
+  {
+    "season_year": 2022,
+    "manager_id": "mgr_09",
+    "finish_position": 6,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1610.3,
+    "points_against": 1518.3
+  },
+  {
+    "season_year": 2022,
+    "manager_id": "mgr_04",
+    "finish_position": 7,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1594.5,
+    "points_against": 1586.5
+  },
+  {
+    "season_year": 2022,
+    "manager_id": "mgr_07",
+    "finish_position": 8,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1524.9,
+    "points_against": 1597.8
+  },
+  {
+    "season_year": 2022,
+    "manager_id": "dep_05",
+    "finish_position": 9,
+    "wins": 5,
+    "losses": 9,
+    "points_for": 1519.4,
+    "points_against": 1674.4
+  },
+  {
+    "season_year": 2022,
+    "manager_id": "mgr_06",
+    "finish_position": 10,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1475.5,
+    "points_against": 1710.5
+  },
+  {
+    "season_year": 2022,
+    "manager_id": "mgr_08",
+    "finish_position": 11,
+    "wins": 5,
+    "losses": 9,
+    "points_for": 1409.7,
+    "points_against": 1727.7
+  },
+  {
+    "season_year": 2022,
+    "manager_id": "mgr_10",
+    "finish_position": 12,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1350.5,
+    "points_against": 1736.5
+  },
+  {
+    "season_year": 2023,
+    "manager_id": "mgr_02",
+    "finish_position": 1,
+    "wins": 11,
+    "losses": 3,
+    "points_for": 1845.2,
+    "points_against": 1350.2
+  },
+  {
+    "season_year": 2023,
+    "manager_id": "dep_04",
+    "finish_position": 2,
+    "wins": 10,
+    "losses": 4,
+    "points_for": 1787.1,
+    "points_against": 1368
+  },
+  {
+    "season_year": 2023,
+    "manager_id": "dep_05",
+    "finish_position": 3,
+    "wins": 10,
+    "losses": 4,
+    "points_for": 1784,
+    "points_against": 1448
+  },
+  {
+    "season_year": 2023,
+    "manager_id": "mgr_01",
+    "finish_position": 4,
+    "wins": 9,
+    "losses": 5,
+    "points_for": 1717.5,
+    "points_against": 1461.5
+  },
+  {
+    "season_year": 2023,
+    "manager_id": "mgr_05",
+    "finish_position": 5,
+    "wins": 8,
+    "losses": 6,
+    "points_for": 1647.8,
+    "points_against": 1475.8
+  },
+  {
+    "season_year": 2023,
+    "manager_id": "mgr_04",
+    "finish_position": 6,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1632,
+    "points_against": 1543
+  },
+  {
+    "season_year": 2023,
+    "manager_id": "mgr_03",
+    "finish_position": 7,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1568.1,
+    "points_against": 1561.2
+  },
+  {
+    "season_year": 2023,
+    "manager_id": "mgr_06",
+    "finish_position": 8,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1505.8,
+    "points_against": 1578.7
+  },
+  {
+    "season_year": 2023,
+    "manager_id": "dep_06",
+    "finish_position": 9,
+    "wins": 5,
+    "losses": 9,
+    "points_for": 1496.3,
+    "points_against": 1652.3
+  },
+  {
+    "season_year": 2023,
+    "manager_id": "mgr_08",
+    "finish_position": 10,
+    "wins": 5,
+    "losses": 9,
+    "points_for": 1465.3,
+    "points_against": 1700.3
+  },
+  {
+    "season_year": 2023,
+    "manager_id": "mgr_07",
+    "finish_position": 11,
+    "wins": 5,
+    "losses": 9,
+    "points_for": 1395.4,
+    "points_against": 1714.4
+  },
+  {
+    "season_year": 2023,
+    "manager_id": "mgr_09",
+    "finish_position": 12,
+    "wins": 3,
+    "losses": 11,
+    "points_for": 1350.8,
+    "points_against": 1744.8
+  },
+  {
+    "season_year": 2024,
+    "manager_id": "mgr_04",
+    "finish_position": 1,
+    "wins": 11,
+    "losses": 3,
+    "points_for": 1863.7,
+    "points_against": 1365.7
+  },
+  {
+    "season_year": 2024,
+    "manager_id": "dep_04",
+    "finish_position": 2,
+    "wins": 10,
+    "losses": 4,
+    "points_for": 1777.7,
+    "points_against": 1376.7
+  },
+  {
+    "season_year": 2024,
+    "manager_id": "dep_05",
+    "finish_position": 3,
+    "wins": 9,
+    "losses": 5,
+    "points_for": 1763.9,
+    "points_against": 1462
+  },
+  {
+    "season_year": 2024,
+    "manager_id": "mgr_02",
+    "finish_position": 4,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1687.5,
+    "points_against": 1487.5
+  },
+  {
+    "season_year": 2024,
+    "manager_id": "mgr_06",
+    "finish_position": 5,
+    "wins": 8,
+    "losses": 6,
+    "points_for": 1600,
+    "points_against": 1499.1
+  },
+  {
+    "season_year": 2024,
+    "manager_id": "mgr_03",
+    "finish_position": 6,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1577.4,
+    "points_against": 1578.4
+  },
+  {
+    "season_year": 2024,
+    "manager_id": "mgr_01",
+    "finish_position": 7,
+    "wins": 5,
+    "losses": 9,
+    "points_for": 1521.5,
+    "points_against": 1621.5
+  },
+  {
+    "season_year": 2024,
+    "manager_id": "mgr_05",
+    "finish_position": 8,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1449.2,
+    "points_against": 1647.2
+  },
+  {
+    "season_year": 2024,
+    "manager_id": "mgr_08",
+    "finish_position": 9,
+    "wins": 5,
+    "losses": 9,
+    "points_for": 1429.5,
+    "points_against": 1729.5
+  },
+  {
+    "season_year": 2024,
+    "manager_id": "mgr_07",
+    "finish_position": 10,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1350.4,
+    "points_against": 1750.4
+  },
+  {
+    "season_year": 2025,
+    "manager_id": "mgr_06",
+    "finish_position": 1,
+    "wins": 12,
+    "losses": 2,
+    "points_for": 1884.3,
+    "points_against": 1383.3
+  },
+  {
+    "season_year": 2025,
+    "manager_id": "dep_04",
+    "finish_position": 2,
+    "wins": 10,
+    "losses": 4,
+    "points_for": 1785.5,
+    "points_against": 1383.5
+  },
+  {
+    "season_year": 2025,
+    "manager_id": "dep_05",
+    "finish_position": 3,
+    "wins": 9,
+    "losses": 5,
+    "points_for": 1773.4,
+    "points_against": 1472.4
+  },
+  {
+    "season_year": 2025,
+    "manager_id": "mgr_01",
+    "finish_position": 4,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1695,
+    "points_against": 1495
+  },
+  {
+    "season_year": 2025,
+    "manager_id": "mgr_05",
+    "finish_position": 5,
+    "wins": 7,
+    "losses": 7,
+    "points_for": 1603.7,
+    "points_against": 1505.8
+  },
+  {
+    "season_year": 2025,
+    "manager_id": "mgr_02",
+    "finish_position": 6,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1567.1,
+    "points_against": 1569
+  },
+  {
+    "season_year": 2025,
+    "manager_id": "mgr_03",
+    "finish_position": 7,
+    "wins": 6,
+    "losses": 8,
+    "points_for": 1512.2,
+    "points_against": 1613.2
+  },
+  {
+    "season_year": 2025,
+    "manager_id": "mgr_04",
+    "finish_position": 8,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1470.2,
+    "points_against": 1668.2
+  },
+  {
+    "season_year": 2025,
+    "manager_id": "mgr_07",
+    "finish_position": 9,
+    "wins": 5,
+    "losses": 9,
+    "points_for": 1397.8,
+    "points_against": 1696.8
+  },
+  {
+    "season_year": 2025,
+    "manager_id": "mgr_08",
+    "finish_position": 10,
+    "wins": 4,
+    "losses": 10,
+    "points_for": 1365.8,
+    "points_against": 1765.8
+  }
+]

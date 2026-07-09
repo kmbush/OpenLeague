@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Real league data — NEVER commit. Only /data/sample is tracked.
+/data/*
+!/data/sample/
+!/data/sample/**
+!/data/.gitkeep
+
+# Your league's real brand assets — kept local so they aren't published in the
+# open-source repo. The committed sample uses the styled-wordmark fallback
+# (league.json logo_url: null). Drop your own logo here and set logo_url in
+# your /data/league.json. To publish a logo with the repo, un-ignore it.
+/public/assets/logo*.svg
+
+# Editor / OS
+.DS_Store
+.vscode/
+*.local
+.env
+.env.*
+!.env.example
