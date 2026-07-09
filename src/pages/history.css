@@ -49,6 +49,7 @@
 .wall__texture {
   position: absolute;
   inset: 0;
+  border-radius: inherit; /* clip to the rounded box itself */
   pointer-events: none;
 }
 
@@ -77,6 +78,34 @@
     color-mix(in srgb, var(--color-secondary) 5%, transparent),
     rgba(255, 255, 255, 0.01)
   );
+  overflow: visible; /* let the toilet poke out of the corner */
+}
+
+/* The Sacko throne — an oversized toilet tilted against the wall's corner. */
+.sacko-toilet {
+  position: absolute;
+  right: -16px;
+  bottom: -42px;
+  width: clamp(90px, 11vw, 124px);
+  color: var(--color-secondary);
+  transform: rotate(-8deg);
+  transform-origin: bottom center;
+  filter: drop-shadow(0 8px 16px color-mix(in srgb, var(--color-secondary) 40%, transparent));
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 4;
+}
+.sacko-toilet svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 520px) {
+  .sacko-toilet {
+    width: 74px;
+    right: -8px;
+    bottom: -30px;
+  }
 }
 .wall--sacko .wall__texture {
   background-image: repeating-linear-gradient(

@@ -113,6 +113,29 @@ function Plaque({
   )
 }
 
+/** The Sacko's trophy: an oversized porcelain throne, tilted, in sacko red. */
+function SackoToilet() {
+  return (
+    <div className="sacko-toilet" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="120" height="120" fill="currentColor">
+        {/* tank */}
+        <rect x="30" y="8" width="60" height="8" rx="4" fillOpacity="0.9" />
+        <rect x="34" y="14" width="52" height="27" rx="7" fillOpacity="0.9" />
+        {/* flush handle */}
+        <rect x="29" y="19" width="7" height="4" rx="2" fillOpacity="0.9" />
+        {/* bowl body */}
+        <path d="M34 62 C34 88 46 106 60 106 C74 106 86 88 86 62 Z" />
+        {/* base / foot */}
+        <path d="M48 102 H72 L78 118 H42 Z" />
+        {/* seat */}
+        <ellipse cx="60" cy="60" rx="41" ry="17" />
+        {/* seat opening */}
+        <ellipse cx="60" cy="60" rx="26" ry="10" fill="rgba(0,0,0,0.34)" />
+      </svg>
+    </div>
+  )
+}
+
 export default function History() {
   const champions = championLeaderboard(data)
   const sackos = sackoLeaderboard(data)
@@ -193,6 +216,7 @@ export default function History() {
                   )
                 })}
               </div>
+              <SackoToilet />
             </div>
           </section>
 
