@@ -17,6 +17,12 @@ It's a fully static site (deploy it anywhere), all data lives in flat, hand-edit
 
 Every number is computed from the JSON at load time. Update the data, and the whole site updates with it.
 
+### What it looks like
+
+A dark, cool "Alpine Lake" record book. The **Landing** page leads with a summary strip (seasons played, active members, current buy-in, total prize money distributed) above a vertical timeline. The **Roster** is a sortable career table with inline 🏆 championship and 🔥 season-high-scorer glyphs, a 💩 Sacko King mark, and active-managers-first ordering. **History** stacks a champions "hall of fame" wall over a Sacko "wall of shame" and a year-by-year results grid. **Finances** ranks managers by net profit/ROI beside two hand-rolled SVG charts (buy-in growth, cumulative prize pool). Type is **Archivo** for display/body and **JetBrains Mono** for numerals, labels, and tags — the whole palette re-skins from three hex values.
+
+> **Screenshots:** _add yours here once deployed_ — e.g. `docs/screenshots/landing.png`, `roster.png`, `history.png`, `finances.png`.
+
 ### Tech stack
 
 Vite + React 18 + TypeScript, React Router 6. No CSS framework (custom design-token CSS) and no chart library (charts are hand-rolled SVG). Requires **Node 20+** and npm.
@@ -123,11 +129,13 @@ A single object describing the league.
 
 ```json
 {
-  "name": "The Lodi League",
+  "name": "The Sample League",
   "founded_year": 2015,
   "city": "Spokane",
   "state": "WA",
-  "logo_url": "/assets/logo-ice.svg",
+  "logo_url": null,
+  "favicon_url": null,
+  "show_team_names": true,
   "current_platform": "Sleeper",
   "description": "A long-running fantasy football league and its permanent record book.",
   "theme": { "primary": "#2fb2bd", "accent": "#4f9e78", "secondary": "#e56a5a" }
@@ -321,6 +329,8 @@ vite-plugins/           admin-api (dev writes), public-data (data serving)
 vite.config.ts
 ```
 
+For how the pieces fit together — data flow, the dev-only admin plugins, build-time privacy stripping, the theming pipeline, and deploy — see [`ARCHITECTURE.md`](ARCHITECTURE.md).
+
 ## Deploy
 
 It's a plain static site: `npm run build:real` bakes `/data` into `dist/`, uploaded to **AWS S3 + CloudFront**. The infrastructure is defined as Terraform in [`infra/`](infra/), and there is **no CI/CD yet** — you build and deploy **manually from your machine** (see [Roadmap](#roadmap)).
@@ -360,6 +370,10 @@ Deliberately deferred, tracked as known future work (not oversights) for an open
 - **Automated CI/CD.** Planned shape: a GitHub Actions workflow living in the **private data repo** that checks out the public code, injects the private `/data` and logo, assumes an AWS role via **OIDC**, and runs `build:real` → `aws s3 sync` → CloudFront invalidation. For now this is the manual flow above.
 - **Automated test suite.** Not yet implemented; correctness currently rests on the admin UI's validation and the [hand-editor consistency rules](#consistency-rules-for-hand-editors).
 
+## Contributing
+
+Improvements to the engine — pages, stats, admin, theming, infra — are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for dev setup, project layout, conventions, and the golden rule: **never commit real league data**. For a system-level map, see [`ARCHITECTURE.md`](ARCHITECTURE.md).
+
 ## License
 
-MIT. Fork it, ship your league's history, and keep the trophy wall alive.
+[MIT](LICENSE). Fork it, ship your league's history, and keep the trophy wall alive.

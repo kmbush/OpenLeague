@@ -27,12 +27,25 @@ interface AdminApiOptions {
 }
 
 async function readBody(req: Connect.IncomingMessage): Promise<string> {
+  const MAX_BYTES = 8 * 1024 * 1024 // generous cap for hand-edited league JSON
   return new Promise((resolve, reject) => {
     let raw = ''
-    req.on('data', (chunk) => (raw += chunk))
+    req.on('data', (chunk) => {
+      raw += chunk
+      if (raw.length > MAX_BYTES) {
+        req.destroy()
+        reject(new Error('Request body too large'))
+      }
+    })
     req.on('end', () => resolve(raw))
     req.on('error', reject)
   })
+}
+
+/** Only serve local requests — this dev API writes to disk. */
+function isLocalRequest(req: Connect.IncomingMessage): boolean {
+  const host = (req.headers.host ?? '').split(':')[0]
+  return host === 'localhost' || host === '127.0.0.1' || host === '[::1]' || host === '::1'
 }
 
 function sendJson(res: import('node:http').ServerResponse, status: number, body: unknown) {
@@ -53,6 +66,10 @@ export function adminApiPlugin(options: AdminApiOptions): Plugin {
       // Make sure the target data directory exists (real-data dir may be empty
       // on a fresh clone).
       server.middlewares.use('/__admin', async (req, res, next) => {
+        // Refuse non-local hosts — this endpoint writes to the filesystem.
+        if (!isLocalRequest(req)) {
+          return sendJson(res, 403, { error: 'Admin API is local-only' })
+        }
         const url = req.url ?? ''
         const match = url.match(/^\/data\/([a-z_]+)\/?(?:\?.*)?$/)
 

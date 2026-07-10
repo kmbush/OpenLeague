@@ -22,7 +22,7 @@ export default function Landing() {
   const tlLast = timeline_events[timeline_events.length - 1]?.year ?? latestYear
 
   const stats = [
-    { k: 'Seasons', v: `${summary.currentSeasonNumber}`, sub: `${foundedYear}–${latestYear}` },
+    { k: 'Seasons', v: `${data.seasons.length}`, sub: `${foundedYear}–${latestYear}` },
     { k: 'Active', v: `${summary.activeMemberCount}`, sub: 'managers' },
     { k: 'All-Time', v: `${summary.allTimeMemberCount}`, sub: 'all-time managers' },
     { k: 'Buy-In', v: `$${summary.currentBuyIn}`, sub: 'current season' },

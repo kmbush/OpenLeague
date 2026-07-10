@@ -40,7 +40,7 @@ need. Key ones:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `project_name` | `openleague` | Naming + tagging prefix |
-| `aws_region` | `us-east-1` | Region for the S3 origin bucket |
+| `aws_region` | `us-west-2` | Region for the S3 origin bucket (CloudFront is global; ACM certs are always created in us-east-1) |
 | `bucket_name` | derived | Explicit bucket name; else auto + random suffix |
 | `domain_name` | `""` | Optional custom domain (off = CloudFront URL) |
 | `hosted_zone_id` | `""` | Optional Route53 zone for auto DNS |

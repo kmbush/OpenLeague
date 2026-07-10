@@ -12,6 +12,11 @@ import path from 'node:path'
  *   virtual:openleague/public-season-results  -> season_results.json, `team_name`
  *                                                blanked when league.show_team_names
  *                                                is false
+ *
+ * NOTE: only these two entities pass through stripping. league.json, seasons.json,
+ * and timeline_events.json are imported verbatim in src/lib/data.ts because they
+ * hold only public fields today — if you ever add a private field to one of those,
+ * route it through a virtual module here too.
  */
 
 const MANAGERS_ID = 'virtual:openleague/public-managers'

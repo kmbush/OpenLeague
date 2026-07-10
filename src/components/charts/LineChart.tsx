@@ -3,7 +3,7 @@ import { useId, useState } from 'react'
 // ===========================================================================
 // LineChart — hand-rolled, responsive SVG line/area chart (no dependencies).
 // ---------------------------------------------------------------------------
-// Faithful to the Lodi "Follow the Money" prototype: viewBox 720×300 with
+// "Follow the Money" chart geometry: viewBox 720×300 with
 // fixed plot geometry (padL 52, padR 18, padT 18, plot height 246), soft
 // vertical area gradient, hollow dots, and an interactive crosshair tooltip
 // that snaps to the nearest x-band. Series color is driven by `color` so both
