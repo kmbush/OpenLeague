@@ -210,9 +210,19 @@
   color: var(--text-low);
 }
 .roster__name {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap; /* icons drop below the name rather than collide on narrow cells */
   align-items: center;
-  gap: 10px;
+  gap: 4px 10px;
+}
+/* Nothing in the name cell may shrink, and icons must ignore the global
+   `svg { max-width: 100% }` reset — otherwise they collapse in tight cells. */
+.roster__name > * {
+  flex-shrink: 0;
+}
+.roster__name .trophy,
+.roster__name .hs-flame {
+  max-width: none;
 }
 .roster__manager {
   font-family: var(--font-display);
