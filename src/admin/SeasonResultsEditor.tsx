@@ -92,6 +92,8 @@ export default function SeasonResultsEditor() {
               <th>Ties</th>
               <th>Points for</th>
               <th>Points against</th>
+              <th>High wks</th>
+              <th>Weekly $</th>
               <th>Team name</th>
               <th aria-label="Row actions" />
             </tr>
@@ -183,6 +185,36 @@ export default function SeasonResultsEditor() {
                   </td>
                   <td>
                     <input
+                      className="admin-input admin-input--year"
+                      type="number"
+                      placeholder="0"
+                      value={r.high_weeks == null ? '' : numValue(r.high_weeks)}
+                      onChange={(ev) =>
+                        patch(index, {
+                          high_weeks: ev.target.value === '' ? undefined : parseNum(ev.target.value),
+                        })
+                      }
+                    />
+                    <CellError message={e.high_weeks} />
+                  </td>
+                  <td>
+                    <input
+                      className="admin-input admin-input--year"
+                      type="number"
+                      step="0.01"
+                      placeholder="0"
+                      value={r.weekly_bonus == null ? '' : numValue(r.weekly_bonus)}
+                      onChange={(ev) =>
+                        patch(index, {
+                          weekly_bonus:
+                            ev.target.value === '' ? undefined : parseNum(ev.target.value),
+                        })
+                      }
+                    />
+                    <CellError message={e.weekly_bonus} />
+                  </td>
+                  <td>
+                    <input
                       className="admin-input"
                       placeholder="—"
                       value={r.team_name ?? ''}
@@ -205,7 +237,7 @@ export default function SeasonResultsEditor() {
             })}
             {visible.length === 0 && (
               <tr>
-                <td colSpan={9} className="admin-muted admin-empty">
+                <td colSpan={11} className="admin-muted admin-empty">
                   No results for this season yet.
                 </td>
               </tr>

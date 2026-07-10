@@ -19,6 +19,8 @@ export interface ManagerCareer {
   pointsAgainst: number
   championships: number
   lastPlaces: number
+  /** Season-long high-scorer titles (most points that year). */
+  highScorerTitles: number
   bestFinish: number | null
   worstFinish: number | null
   tenureStart: number
@@ -31,6 +33,8 @@ export interface ManagerFinance {
   totalWinnings: number
   net: number
   roi: number
+  /** Total weeks this manager won the weekly high-scorer payout. */
+  highWeeks: number
 }
 
 export interface LeagueSummary {
@@ -67,14 +71,37 @@ function finishPayoutTotal(season: Season): number {
   return Object.values(season.payout_structure).reduce((sum, v) => sum + v, 0)
 }
 
-/** Sum of a season's custom bonus payouts (high scorer, etc.). */
-export function bonusTotal(season: Season): number {
-  return (season.bonuses ?? []).reduce((sum, b) => sum + b.amount, 0)
+/** Weekly high-scorer dollars paid out, keyed by season year. */
+function weeklyBonusByYear(data: LeagueData): Map<number, number> {
+  const m = new Map<number, number>()
+  for (const r of data.season_results) {
+    if (r.weekly_bonus) m.set(r.season_year, (m.get(r.season_year) ?? 0) + r.weekly_bonus)
+  }
+  return m
 }
 
-/** Total money paid out in a season: finish payouts + bonuses. */
-function payoutTotal(season: Season): number {
-  return finishPayoutTotal(season) + bonusTotal(season)
+/** Total paid out in a season: finish payouts + season high-scorer bonus + weekly bonuses. */
+function seasonDistributed(season: Season, weeklyByYear: Map<number, number>): number {
+  return (
+    finishPayoutTotal(season) +
+    (season.high_scorer_bonus ?? 0) +
+    (weeklyByYear.get(season.year) ?? 0)
+  )
+}
+
+/**
+ * The season-long high scorer (most total points) for each season year, derived
+ * from the highest `points_for`. Ties break to the first seen.
+ */
+export function yearlyHighScorers(data: LeagueData): Map<number, string> {
+  const best = new Map<number, { id: string; pf: number }>()
+  for (const r of data.season_results) {
+    const cur = best.get(r.season_year)
+    if (!cur || r.points_for > cur.pf) best.set(r.season_year, { id: r.manager_id, pf: r.points_for })
+  }
+  const out = new Map<number, string>()
+  for (const [year, b] of best) out.set(year, b.id)
+  return out
 }
 
 /** Latest (highest-year) season, or undefined when there are none. */
@@ -114,6 +141,12 @@ export function careerStats(data: LeagueData): ManagerCareer[] {
     )
   }
 
+  // Season-long high-scorer titles (derived from points_for).
+  const hsByManager = new Map<string, number>()
+  for (const id of yearlyHighScorers(data).values()) {
+    hsByManager.set(id, (hsByManager.get(id) ?? 0) + 1)
+  }
+
   const careers = data.managers.map((manager): ManagerCareer => {
     const results = resultsByManager.get(manager.id) ?? []
     let wins = 0
@@ -145,6 +178,7 @@ export function careerStats(data: LeagueData): ManagerCareer[] {
       pointsAgainst,
       championships: champsByManager.get(manager.id) ?? 0,
       lastPlaces: sackosByManager.get(manager.id) ?? 0,
+      highScorerTitles: hsByManager.get(manager.id) ?? 0,
       bestFinish,
       worstFinish,
       tenureStart: manager.join_year,
@@ -166,6 +200,7 @@ export function managerFinances(data: LeagueData): ManagerFinance[] {
 
   const buyInsByManager = new Map<string, number>()
   const winningsByManager = new Map<string, number>()
+  const highWeeksByManager = new Map<string, number>()
   for (const r of data.season_results) {
     const season = seasonByYear.get(r.season_year)
     if (!season) continue
@@ -173,21 +208,31 @@ export function managerFinances(data: LeagueData): ManagerFinance[] {
       r.manager_id,
       (buyInsByManager.get(r.manager_id) ?? 0) + season.buy_in,
     )
+    // Finish payout + weekly high-scorer dollars both count as winnings.
     winningsByManager.set(
       r.manager_id,
       (winningsByManager.get(r.manager_id) ?? 0) +
-        seasonWinnings(season, r.finish_position),
+        seasonWinnings(season, r.finish_position) +
+        (r.weekly_bonus ?? 0),
     )
-  }
-
-  // Custom bonuses (high scorer, etc.) count toward the winner's winnings.
-  for (const season of data.seasons) {
-    for (const bonus of season.bonuses ?? []) {
-      winningsByManager.set(
-        bonus.manager_id,
-        (winningsByManager.get(bonus.manager_id) ?? 0) + bonus.amount,
+    if (r.high_weeks) {
+      highWeeksByManager.set(
+        r.manager_id,
+        (highWeeksByManager.get(r.manager_id) ?? 0) + r.high_weeks,
       )
     }
+  }
+
+  // Season-long high-scorer bonus goes to that year's points leader.
+  const highScorers = yearlyHighScorers(data)
+  for (const season of data.seasons) {
+    if (!season.high_scorer_bonus) continue
+    const winner = highScorers.get(season.year)
+    if (!winner) continue
+    winningsByManager.set(
+      winner,
+      (winningsByManager.get(winner) ?? 0) + season.high_scorer_bonus,
+    )
   }
 
   const finances = data.managers.map((manager): ManagerFinance => {
@@ -200,6 +245,7 @@ export function managerFinances(data: LeagueData): ManagerFinance[] {
       totalWinnings,
       net,
       roi: totalBuyIns > 0 ? net / totalBuyIns : 0,
+      highWeeks: highWeeksByManager.get(manager.id) ?? 0,
     }
   })
 
@@ -212,6 +258,7 @@ export function leagueSummary(data: LeagueData): LeagueSummary {
   const latest = latestSeason(data)
   const foundedYear = data.league.founded_year
   const currentYear = latest?.year ?? foundedYear
+  const weekly = weeklyBonusByYear(data)
 
   return {
     currentSeasonNumber: currentYear - foundedYear + 1,
@@ -219,7 +266,10 @@ export function leagueSummary(data: LeagueData): LeagueSummary {
     activeMemberCount: data.managers.filter((m) => m.status === 'active').length,
     allTimeMemberCount: data.managers.length,
     currentBuyIn: latest?.buy_in ?? 0,
-    totalPrizeDistributed: data.seasons.reduce((sum, s) => sum + payoutTotal(s), 0),
+    totalPrizeDistributed: data.seasons.reduce(
+      (sum, s) => sum + seasonDistributed(s, weekly),
+      0,
+    ),
     currentPlatform: data.league.current_platform,
   }
 }
@@ -240,11 +290,12 @@ export interface HouseRake {
  */
 export function houseRake(data: LeagueData): HouseRake {
   const sizeByYear = leagueSizeByYear(data)
+  const weekly = weeklyBonusByYear(data)
   let collected = 0
   let distributed = 0
   for (const s of data.seasons) {
     collected += s.buy_in * (sizeByYear.get(s.year) ?? 0)
-    distributed += payoutTotal(s)
+    distributed += seasonDistributed(s, weekly)
   }
   return { collected, distributed, rake: collected - distributed }
 }
@@ -292,9 +343,10 @@ export function buyInByYear(data: LeagueData): BuyInPoint[] {
 
 export function cumulativePrizePool(data: LeagueData): PrizePoolPoint[] {
   const ordered = [...data.seasons].sort((a, b) => a.year - b.year)
+  const weekly = weeklyBonusByYear(data)
   let cumulative = 0
   return ordered.map((s) => {
-    const seasonTotal = payoutTotal(s)
+    const seasonTotal = seasonDistributed(s, weekly)
     cumulative += seasonTotal
     return { year: s.year, seasonTotal, cumulative }
   })

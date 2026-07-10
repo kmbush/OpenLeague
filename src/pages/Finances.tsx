@@ -156,6 +156,7 @@ export default function Finances() {
                 <th>Manager</th>
                 <th className="is-numeric">Buy-ins</th>
                 <th className="is-numeric">Winnings</th>
+                <th className="is-numeric" title="Weeks won as weekly high scorer">High Wks</th>
                 <th className="is-numeric">Net P/L</th>
                 <th className="is-numeric">ROI</th>
               </tr>
@@ -170,6 +171,7 @@ export default function Finances() {
                     <td className="fin-name">{f.manager.display_name}</td>
                     <td className="is-numeric fin-buyins">{usd(f.totalBuyIns)}</td>
                     <td className="is-numeric">{usd(f.totalWinnings)}</td>
+                    <td className="is-numeric">{f.highWeeks || '—'}</td>
                     <td className="is-numeric">
                       <span className={`fin-net ${up ? 'is-profit' : 'is-loss'}`}>
                         <span className="fin-net__dot" />

@@ -90,24 +90,18 @@ export interface Manager {
 export type PayoutStructure = Record<string, number>
 
 /**
- * A custom payout not tied to finish position — e.g. weekly high scorer or
- * year-end high scorer. Awarded to a specific manager for a labeled reason.
  */
-export interface SeasonBonus {
-  id: string
-  /** Shown on the site, e.g. "High Scorer" or "Year-End High Scorer". */
-  label: string
-  manager_id: string
-  amount: number
-}
-
 export interface Season {
   year: number
   platform: string
   buy_in: number
   payout_structure: PayoutStructure
-  /** Optional custom bonus payouts (high scorer, etc.). */
-  bonuses?: SeasonBonus[]
+  /**
+   * Payout ($) to the season-long high scorer (most total points). The winner
+   * is derived from the highest `points_for` that season, so only the amount is
+   * stored. Omit/0 in years with no season high-scorer payout.
+   */
+  high_scorer_bonus?: number
   champion_manager_id: string
   last_place_manager_id: string
 }
@@ -122,6 +116,10 @@ export interface SeasonResult {
   ties?: number
   points_for: number
   points_against: number
+  /** Weeks this manager was (or tied for) the weekly high scorer that season. */
+  high_weeks?: number
+  /** Dollars won from weekly high-scorer payouts that season (handles ties). */
+  weekly_bonus?: number
   /** The manager's fantasy team name that season. Optional; may be hidden. */
   team_name?: string
 }

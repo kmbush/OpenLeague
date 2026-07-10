@@ -35,23 +35,21 @@ function ordinal(n: number): string {
   return `${n}${suffix}`
 }
 
-/** Total dollars distributed for a season: finish payouts + bonuses. */
-function poolOf(season: Season): number {
+/** Total dollars distributed for a season: finish payouts + high-scorer bonuses. */
+function poolOf(season: Season, weekly: number): number {
   const finishes = Object.values(season.payout_structure).reduce((s, v) => s + v, 0)
-  const bonuses = (season.bonuses ?? []).reduce((s, b) => s + b.amount, 0)
-  return finishes + bonuses
+  return finishes + (season.high_scorer_bonus ?? 0) + weekly
 }
 
-/** "1st $460 · 2nd $240 · High Scorer $100" — finishes ascending, then bonuses. */
-function payoutBreakdown(season: Season): string {
-  const finishes = Object.entries(season.payout_structure)
+/** "1st $460 · 2nd $240 · Weekly HS $700 · Season HS $140" — finishes, then bonuses. */
+function payoutBreakdown(season: Season, weekly: number): string {
+  const parts = Object.entries(season.payout_structure)
     .map(([pos, amt]) => ({ pos: Number(pos), amt }))
     .sort((a, b) => a.pos - b.pos)
     .map((e) => `${ordinal(e.pos)} $${e.amt.toLocaleString()}`)
-  const bonuses = (season.bonuses ?? []).map(
-    (b) => `${b.label} $${b.amount.toLocaleString()}`,
-  )
-  return [...finishes, ...bonuses].join(' · ')
+  if (weekly > 0) parts.push(`Weekly HS $${weekly.toLocaleString()}`)
+  if (season.high_scorer_bonus) parts.push(`Season HS $${season.high_scorer_bonus.toLocaleString()}`)
+  return parts.join(' · ')
 }
 
 /** Platform chip tone: Sleeper reads cyan, everything else neutral. */
@@ -142,6 +140,12 @@ export default function History() {
   const seasonsAsc = data.seasons // sorted ascending by data.ts
   const seasonsDesc = [...data.seasons].sort((a, b) => b.year - a.year)
   const platformCount = new Set(data.seasons.map((s) => s.platform)).size
+
+  // Weekly high-scorer dollars per season (stored on results).
+  const weeklyByYear = new Map<number, number>()
+  for (const r of data.season_results) {
+    if (r.weekly_bonus) weeklyByYear.set(r.season_year, (weeklyByYear.get(r.season_year) ?? 0) + r.weekly_bonus)
+  }
   const hasSeasons = seasonsAsc.length > 0
 
   return (
@@ -262,9 +266,11 @@ export default function History() {
                         </td>
                         <td className="is-numeric">${s.buy_in}</td>
                         <td className="is-numeric season-table__pool">
-                          ${poolOf(s).toLocaleString()}
+                          ${poolOf(s, weeklyByYear.get(s.year) ?? 0).toLocaleString()}
                         </td>
-                        <td className="season-table__payout">{payoutBreakdown(s)}</td>
+                        <td className="season-table__payout">
+                          {payoutBreakdown(s, weeklyByYear.get(s.year) ?? 0)}
+                        </td>
                       </tr>
                     )
                   })}

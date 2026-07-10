@@ -56,3 +56,34 @@ export function TrophyRow({ count, max = 5, size = 15 }: TrophyRowProps) {
     </span>
   )
 }
+
+/** Flame glyph for a season-long high-scorer title. Warm gold via .hs-flame. */
+export function HighScorerIcon({ size = 15, className }: { size?: number; className?: string }) {
+  return (
+    <svg
+      className={`hs-flame${className ? ` ${className}` : ''}`}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 2C9 6 7 8.2 7 12a5 5 0 0 0 10 0c0-2-1-3.7-2-5 0 1.6-1 2.6-1 2.6C14.6 8 13.6 4.6 12 2z" />
+    </svg>
+  )
+}
+
+/** A run of flames — one per season high-scorer title. */
+export function HighScorerRow({ count, size = 14 }: { count: number; size?: number }) {
+  if (count <= 0) return null
+  return (
+    <span
+      className="hs-row"
+      aria-label={`${count} season high-scorer title${count === 1 ? '' : 's'}`}
+    >
+      {Array.from({ length: count }, (_, i) => (
+        <HighScorerIcon key={i} size={size} />
+      ))}
+    </span>
+  )
+}

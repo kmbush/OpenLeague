@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { StatusBadge } from '@/components/Badge'
-import Trophy, { TrophyRow } from '@/components/Trophy'
+import Trophy, { TrophyRow, HighScorerRow, HighScorerIcon } from '@/components/Trophy'
 import { data } from '@/lib/data'
 import { careerStats, type ManagerCareer } from '@/lib/stats'
 import type { ManagerStatus } from '@/lib/types'
@@ -146,6 +146,10 @@ export default function Roster() {
   )
   const leaders = useMemo(() => deriveLeaders(careers), [careers])
 
+  // Sacko King(s): the manager(s) with the most last-place finishes.
+  const maxSackos = careers.reduce((m, c) => Math.max(m, c.lastPlaces), 0)
+  const isSackoKing = (c: ManagerCareer) => maxSackos > 0 && c.lastPlaces === maxSackos
+
   const [filter, setFilter] = useState<StatusFilter>('all')
   const [sort, setSort] = useState<{ key: string; dir: SortDir } | null>({
     key: 'titles',
@@ -285,6 +289,17 @@ export default function Roster() {
                         {c.championships > 0 && (
                           <TrophyRow count={c.championships} size={13} />
                         )}
+                        {c.highScorerTitles > 0 && (
+                          <HighScorerRow count={c.highScorerTitles} size={13} />
+                        )}
+                        {isSackoKing(c) && (
+                          <span
+                            className="sacko-king"
+                            title="Sacko King — most last-place finishes"
+                          >
+                            💩
+                          </span>
+                        )}
                         {c.manager.commissioner_role && (
                           <span
                             className={`commish commish--${
@@ -342,9 +357,13 @@ export default function Roster() {
         </div>
         <div className="roster__legend">
           <span className="roster__legend-item">
-            <Trophy size={12} /> = championship won
+            <Trophy size={12} /> = championship
           </span>
-          <span>Best / Worst = regular-season finish</span>
+          <span className="roster__legend-item">
+            <HighScorerIcon size={12} /> = season high scorer
+          </span>
+          <span className="roster__legend-item">💩 = Sacko King (most last places)</span>
+          <span>Best / Worst = final finish</span>
           <span>Sortable columns</span>
         </div>
       </section>

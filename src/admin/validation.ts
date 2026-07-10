@@ -205,13 +205,8 @@ export function validateSeasons(
     else if (s.payouts.some((p) => !nonNeg(p.amt)))
       e.payouts = 'Payout amounts must be non-negative numbers.'
 
-    const bonuses = s.bonuses ?? []
-    if (bonuses.some((b) => !filled(b.label)))
-      e.bonuses = 'Bonus labels cannot be blank.'
-    else if (ids && bonuses.some((b) => !b.manager_id || !ids.has(b.manager_id)))
-      e.bonuses = 'Each bonus needs a valid manager.'
-    else if (bonuses.some((b) => !nonNeg(b.amount)))
-      e.bonuses = 'Bonus amounts must be non-negative numbers.'
+    if (s.high_scorer_bonus != null && !nonNeg(s.high_scorer_bonus))
+      e.high_scorer_bonus = 'Season high-scorer bonus must be ≥ 0.'
 
     if (!filled(s.champion_manager_id)) e.champion_manager_id = 'Select a champion.'
     else if (ids && !ids.has(s.champion_manager_id))
@@ -268,6 +263,10 @@ export function validateSeasonResults(
     if (!isInt(r.losses) || r.losses < 0) e.losses = 'Losses must be a whole number ≥ 0.'
     if (r.ties != null && (!isInt(r.ties) || r.ties < 0))
       e.ties = 'Ties must be a whole number ≥ 0.'
+    if (r.high_weeks != null && (!isInt(r.high_weeks) || r.high_weeks < 0))
+      e.high_weeks = 'High weeks must be a whole number ≥ 0.'
+    if (r.weekly_bonus != null && !nonNeg(r.weekly_bonus))
+      e.weekly_bonus = 'Weekly $ must be ≥ 0.'
     if (!nonNeg(r.points_for)) e.points_for = 'Points for must be ≥ 0.'
     if (!nonNeg(r.points_against)) e.points_against = 'Points against must be ≥ 0.'
 

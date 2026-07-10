@@ -318,3 +318,21 @@
   background: rgba(255, 255, 255, 0.04);
   border-color: var(--border-strong);
 }
+
+/* High-scorer flames + Sacko King poop, inline next to the manager name. */
+.hs-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  vertical-align: middle;
+}
+.hs-flame {
+  color: #e9a23b; /* warm gold — distinct from cyan trophy / red sacko */
+  flex-shrink: 0;
+}
+.sacko-king {
+  margin-left: 2px;
+  font-size: 0.95em;
+  line-height: 1;
+  vertical-align: middle;
+}

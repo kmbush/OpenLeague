@@ -206,11 +206,11 @@ An array — one object per season the league has played.
 | `platform` | string | Platform used that year |
 | `buy_in` | number | Dollar buy-in per manager |
 | `payout_structure` | object | Map of finish-position string → dollars, e.g. `{"1":700,"2":200}` |
-| `bonuses` | array (optional) | Custom payouts not tied to finish — high scorer, year-end high scorer, etc. Each: `{ id, label, manager_id, amount }` |
+| `high_scorer_bonus` | number (optional) | Payout to the season-long high scorer (most points). The **winner is derived** from the highest `points_for`, so only the amount is stored. Omit if none. |
 | `champion_manager_id` | string | Manager id of the winner |
 | `last_place_manager_id` | string | Manager id of the Sacko |
 
-Bonuses count toward the winner's **winnings/P&L**, the season **pool** (History), and the **rake** — so if a bonus isn't covered by the buy-in pool it shows up there. If yours come out of the regular pool, keep the finish payouts + bonuses summing to `buy_in × managers` and the rake stays balanced.
+High-scorer payouts count toward the winner's **winnings/P&L**, the season **pool** (History), and the **rake**. Weekly high-scorer payouts are stored per manager on `season_results` (see below). Keep finish payouts + high-scorer payouts summing to `buy_in × managers` and the rake stays at $0.
 
 ```json
 [
@@ -219,9 +219,7 @@ Bonuses count toward the winner's **winnings/P&L**, the season **pool** (History
     "platform": "ESPN",
     "buy_in": 40,
     "payout_structure": { "1": 205, "2": 75, "3": 40 },
-    "bonuses": [
-      { "id": "bonus_2014_hs", "label": "High Scorer", "manager_id": "mgr_03", "amount": 40 }
-    ],
+    "high_scorer_bonus": 40,
     "champion_manager_id": "mgr_03",
     "last_place_manager_id": "mgr_04"
   }
@@ -239,9 +237,14 @@ An array of per-manager, per-season results. One row for each manager in each se
 | `finish_position` | number | Final standing, `1` = champion |
 | `wins` | number | Regular-season wins |
 | `losses` | number | Regular-season losses |
+| `ties` | number (optional) | Tie games; counts as half a win in win% |
 | `points_for` | number | Total points scored |
 | `points_against` | number | Total points allowed |
+| `high_weeks` | number (optional) | Weeks this manager was (or tied for) the weekly high scorer |
+| `weekly_bonus` | number (optional) | Dollars won from weekly high-scorer payouts (handles tie splits) |
 | `team_name` | string (optional) | The manager's fantasy team name that season (shown on the History walls) |
+
+The **season-long high scorer** (most `points_for` that year) is derived, not stored — it shows as a 🔥 icon next to the name on the Roster (like 🏆 championships), and the manager with the most last-place finishes gets a 💩 (Sacko King). Weekly high-scorer dollars roll into P&L, and the Finances table shows a **High Wks** column.
 
 Team names can be hidden globally with `show_team_names: false` in `league.json` — handy for a public site when some team names aren't fit to publish. When hidden they're not just visually removed, they're **stripped from the build** (like `legal_name`), so they never ship.
 
