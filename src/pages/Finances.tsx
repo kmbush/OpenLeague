@@ -36,10 +36,14 @@ export default function Finances() {
   const poolTotal = pool[pool.length - 1]?.cumulative ?? 0
   const poolTicks = niceTicks(poolTotal, 5)
 
-  // --- summary cards ------------------------------------------------------
+  // --- summary cards (net-based, across all tracked — not the table order) --
   const top = tracked[0]
   const bottom = tracked[tracked.length - 1]
   const signed = (n: number) => (n >= 0 ? `+$${n.toLocaleString('en-US')}` : `−$${Math.abs(n).toLocaleString('en-US')}`)
+
+  // Table order: active managers first, then by net within each group.
+  const activeRank = (f: (typeof tracked)[number]) => (f.manager.status === 'active' ? 0 : 1)
+  const tableRows = [...tracked].sort((a, b) => activeRank(a) - activeRank(b) || b.net - a.net)
 
   // House rake is derived: buy-ins collected minus prize money paid out.
   const { rake, collected } = houseRake(data)
@@ -141,7 +145,7 @@ export default function Finances() {
       <section className="fin-table">
         <div className="fin-section-head">
           <h2>Career P&amp;L</h2>
-          <span className="fin-section-head__meta">ranked by net · {tracked.length} tracked managers</span>
+          <span className="fin-section-head__meta">active first, then by net · {tracked.length} tracked managers</span>
         </div>
 
         <div className="table-wrap">
@@ -157,7 +161,7 @@ export default function Finances() {
               </tr>
             </thead>
             <tbody>
-              {tracked.map((f, i) => {
+              {tableRows.map((f, i) => {
                 const up = f.net >= 0
                 const roiPct = Math.round(f.roi * 100)
                 return (

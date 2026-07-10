@@ -158,15 +158,21 @@ export default function Roster() {
   const rows = useMemo(() => {
     const filtered =
       filter === 'all' ? careers : careers.filter((c) => c.manager.status === filter)
-    if (!sort) return filtered
-    const col = COLUMNS.find((c) => c.key === sort.key)
-    if (!col?.sortValue) return filtered
-    const factor = sort.dir === 'asc' ? 1 : -1
+    // Active managers always sort above retired; the selected column sorts
+    // within each status group.
+    const statusRank = (c: ManagerCareer) => (c.manager.status === 'active' ? 0 : 1)
+    const col = sort ? COLUMNS.find((c) => c.key === sort.key) : undefined
+    const factor = sort?.dir === 'asc' ? 1 : -1
     return filtered
       .map((row, i) => ({ row, i }))
       .sort((x, y) => {
-        const cmp = compare(col.sortValue!(x.row), col.sortValue!(y.row))
-        return cmp !== 0 ? cmp * factor : x.i - y.i
+        const s = statusRank(x.row) - statusRank(y.row)
+        if (s !== 0) return s
+        if (col?.sortValue) {
+          const cmp = compare(col.sortValue(x.row), col.sortValue(y.row))
+          if (cmp !== 0) return cmp * factor
+        }
+        return x.i - y.i
       })
       .map((d) => d.row)
   }, [careers, filter, sort])
