@@ -13,6 +13,7 @@ export interface ManagerCareer {
   totalSeasons: number
   wins: number
   losses: number
+  ties: number
   winPct: number
   pointsFor: number
   pointsAgainst: number
@@ -117,6 +118,7 @@ export function careerStats(data: LeagueData): ManagerCareer[] {
     const results = resultsByManager.get(manager.id) ?? []
     let wins = 0
     let losses = 0
+    let ties = 0
     let pointsFor = 0
     let pointsAgainst = 0
     let bestFinish: number | null = null
@@ -124,18 +126,21 @@ export function careerStats(data: LeagueData): ManagerCareer[] {
     for (const r of results) {
       wins += r.wins
       losses += r.losses
+      ties += r.ties ?? 0
       pointsFor += r.points_for
       pointsAgainst += r.points_against
       bestFinish = bestFinish === null ? r.finish_position : Math.min(bestFinish, r.finish_position)
       worstFinish = worstFinish === null ? r.finish_position : Math.max(worstFinish, r.finish_position)
     }
-    const games = wins + losses
+    // Ties count as half a win, standard fantasy convention.
+    const games = wins + losses + ties
     return {
       manager,
       totalSeasons: results.length,
       wins,
       losses,
-      winPct: games > 0 ? wins / games : 0,
+      ties,
+      winPct: games > 0 ? (wins + ties * 0.5) / games : 0,
       pointsFor,
       pointsAgainst,
       championships: champsByManager.get(manager.id) ?? 0,

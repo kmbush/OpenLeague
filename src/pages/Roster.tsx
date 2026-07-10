@@ -305,6 +305,7 @@ export default function Roster() {
                       {c.wins}
                       {EN_DASH}
                       {c.losses}
+                      {c.ties > 0 ? `${EN_DASH}${c.ties}` : ''}
                     </td>
                     <td className="is-numeric roster__num" style={{ color: winColor(c.winPct) }}>
                       {winPctLabel(c.winPct)}

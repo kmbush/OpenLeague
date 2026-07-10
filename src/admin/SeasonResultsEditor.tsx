@@ -89,6 +89,7 @@ export default function SeasonResultsEditor() {
               <th>Finish</th>
               <th>Wins</th>
               <th>Losses</th>
+              <th>Ties</th>
               <th>Points for</th>
               <th>Points against</th>
               <th>Team name</th>
@@ -148,6 +149,20 @@ export default function SeasonResultsEditor() {
                     <input
                       className="admin-input admin-input--year"
                       type="number"
+                      placeholder="0"
+                      value={r.ties == null ? '' : numValue(r.ties)}
+                      onChange={(ev) =>
+                        patch(index, {
+                          ties: ev.target.value === '' ? undefined : parseNum(ev.target.value),
+                        })
+                      }
+                    />
+                    <CellError message={e.ties} />
+                  </td>
+                  <td>
+                    <input
+                      className="admin-input admin-input--year"
+                      type="number"
                       step="0.1"
                       value={numValue(r.points_for)}
                       onChange={(ev) => patch(index, { points_for: parseNum(ev.target.value) })}
@@ -190,7 +205,7 @@ export default function SeasonResultsEditor() {
             })}
             {visible.length === 0 && (
               <tr>
-                <td colSpan={8} className="admin-muted admin-empty">
+                <td colSpan={9} className="admin-muted admin-empty">
                   No results for this season yet.
                 </td>
               </tr>

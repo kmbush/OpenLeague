@@ -266,6 +266,8 @@ export function validateSeasonResults(
 
     if (!isInt(r.wins) || r.wins < 0) e.wins = 'Wins must be a whole number ≥ 0.'
     if (!isInt(r.losses) || r.losses < 0) e.losses = 'Losses must be a whole number ≥ 0.'
+    if (r.ties != null && (!isInt(r.ties) || r.ties < 0))
+      e.ties = 'Ties must be a whole number ≥ 0.'
     if (!nonNeg(r.points_for)) e.points_for = 'Points for must be ≥ 0.'
     if (!nonNeg(r.points_against)) e.points_against = 'Points against must be ≥ 0.'
 

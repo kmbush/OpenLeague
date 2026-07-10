@@ -118,6 +118,8 @@ export interface SeasonResult {
   finish_position: number
   wins: number
   losses: number
+  /** Tie games (fantasy can tie). Optional; defaults to 0. */
+  ties?: number
   points_for: number
   points_against: number
   /** The manager's fantasy team name that season. Optional; may be hidden. */
