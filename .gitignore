@@ -43,5 +43,9 @@ override.tf.json
 # NOTE: .terraform.lock.hcl is intentionally NOT ignored — commit it so provider
 # versions are reproducible.
 
+# Personal agent settings
+CLAUDE.local.md
+.claude/settings.local.json
+
 # Local screenshot runs
 /test-results/

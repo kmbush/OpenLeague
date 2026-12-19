@@ -4,7 +4,7 @@
 
 ## Next action
 
-Wait for CI, check its screenshot comment, then the owner merges.
+None: merged in #2.
 
 ## Plan
 

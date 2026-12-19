@@ -106,11 +106,18 @@ Observed throughout the repo — please match them:
 
 ## Submitting changes
 
-1. Branch off `main`.
-2. Make the change; keep sample data and docs in sync if you touched the model.
-3. Run `npm run typecheck` and `npm run build` — both must pass.
-4. Verify `git status` shows no real data, logos, or `.env`.
-5. Open a PR describing what changed and why.
+1. Start from an issue that says what is wrong, where, and when it is done.
+2. Branch off `main`: `feat/`, `fix/`, `chore/`, `docs/`, `security/` or `ci/`, then the issue number
+   and a short name.
+3. Make the change; keep sample data and docs in sync if you touched the model.
+4. Run `npm run typecheck` and `npm run build` — both must pass, and CI runs them too.
+5. Verify `git status` shows no real data, logos, or `.env`.
+6. Commit as `type: what changed`. No AI trailers.
+7. Open a PR and fill in its template. Keep it to one concern; over 1,000 reviewable lines fails the
+   size check.
+
+CI labels each PR with its size and its risk. `.github/risk-paths` holds the paths behind the risk
+label, and [`REVIEW.md`](REVIEW.md) the review rules. The maintainer merges.
 
 ### Screenshots on PRs
 

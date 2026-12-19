@@ -1,0 +1,40 @@
+# Risk of a PR, by path. Read by scripts/ci/risk.sh, which explains the format.
+
+# Instructions agents follow, CI, hooks
+high .github/**
+high .claude/**
+high **/CLAUDE.md
+high **/AGENTS.md
+high **/REVIEW.md
+high **/*.sh
+high **/.*
+high *.yaml
+high *.yml
+
+# Dependencies
+high **/package.json
+high **/Cargo.toml
+high **/*lock.json
+high **/*lock.yaml
+high **/yarn.lock
+high **/pyproject.toml
+high **/uv.lock
+high **/Dockerfile*
+high **/Cargo.lock
+
+# League data: what may be committed, which data a build uses, what is stripped from it
+high data/**
+high public/assets/**
+high vite.config.ts
+high vite-plugins/**
+high src/lib/data.ts
+
+# Keeps the admin out of production
+high src/App.tsx
+
+# Hosting
+high infra/**
+
+low  **/README.md
+low  ARCHITECTURE.md
+low  docs/worklog/**
