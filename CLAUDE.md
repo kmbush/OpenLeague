@@ -13,6 +13,7 @@ Run all of these before calling anything done. CI runs the same ones.
 ```sh
 npm run typecheck
 VITE_USE_REAL_DATA=false npm run build
+scripts/ci/diagrams.sh check
 ```
 
 There are no tests or linter yet, so also look at every page you changed.
