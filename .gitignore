@@ -42,3 +42,6 @@ override.tf.json
 *_override.tf.json
 # NOTE: .terraform.lock.hcl is intentionally NOT ignored — commit it so provider
 # versions are reproducible.
+
+# Local screenshot runs
+/test-results/

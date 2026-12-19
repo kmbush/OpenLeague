@@ -42,6 +42,7 @@ Common scripts:
 npm run typecheck  # tsc -b --noEmit — must be clean before you push
 npm run build      # production static build (sample data) → dist/
 npm run preview    # serve the built dist/ locally
+npm run screenshots  # capture every page into test-results/pages/
 ```
 
 There is no linter or test runner wired up yet (see the README
@@ -109,7 +110,14 @@ Observed throughout the repo — please match them:
 2. Make the change; keep sample data and docs in sync if you touched the model.
 3. Run `npm run typecheck` and `npm run build` — both must pass.
 4. Verify `git status` shows no real data, logos, or `.env`.
-5. Open a PR describing what changed and why. Screenshots help for UI changes.
+5. Open a PR describing what changed and why.
+
+### Screenshots on PRs
+
+A PR that touches the site gets one comment with before and after images of the
+pages it changes, on desktop and phone widths. They always show `data/sample/`,
+whatever your `.env` says. A new page needs a line in
+`screenshots/pages.capture.ts`. The dev-only `/admin` is not captured.
 
 Docs are part of the change: if you alter behavior the README, `ARCHITECTURE.md`,
 or `infra/README.md` describe, update them in the same PR.
