@@ -4,7 +4,7 @@
 
 ## Next action
 
-The maintainer judges the look and merges.
+None: merged in #6.
 
 ## Plan
 
