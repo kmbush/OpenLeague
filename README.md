@@ -333,7 +333,7 @@ For how the pieces fit together — data flow, the dev-only admin plugins, build
 
 ## Deploy
 
-It's a plain static site: `npm run build:real` bakes `/data` into `dist/`, uploaded to **AWS S3 + CloudFront**. The infrastructure is defined as Terraform in [`infra/`](infra/), and there is **no CI/CD yet** — you build and deploy **manually from your machine** (see [Roadmap](#roadmap)).
+It's a plain static site: `npm run build:real` bakes `/data` into `dist/`, uploaded to **AWS S3 + CloudFront**. The infrastructure is defined as Terraform in [`infra/`](infra/), and there is **no automated deploy yet** — you build and deploy **manually from your machine** (see [Roadmap](#roadmap)).
 
 ### One-time setup (do once)
 
@@ -367,7 +367,7 @@ Notes:
 
 Deliberately deferred, tracked as known future work (not oversights) for an open-source project where deployment is currently local/manual:
 
-- **Automated CI/CD.** Planned shape: a GitHub Actions workflow living in the **private data repo** that checks out the public code, injects the private `/data` and logo, assumes an AWS role via **OIDC**, and runs `build:real` → `aws s3 sync` → CloudFront invalidation. For now this is the manual flow above.
+- **Automated deploys.** Planned shape: a GitHub Actions workflow living in the **private data repo** that checks out the public code, injects the private `/data` and logo, assumes an AWS role via **OIDC**, and runs `build:real` → `aws s3 sync` → CloudFront invalidation. For now this is the manual flow above.
 - **Automated test suite.** Not yet implemented; correctness currently rests on the admin UI's validation and the [hand-editor consistency rules](#consistency-rules-for-hand-editors).
 
 ## Contributing

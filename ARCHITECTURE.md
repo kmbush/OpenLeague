@@ -127,8 +127,8 @@ npm run deploy  (scripts/deploy.sh)
 
 The infrastructure (private S3 bucket, CloudFront with OAC, SPA 403/404 →
 `/index.html` fallback, optional ACM + Route53 custom domain) is defined in
-[`infra/`](infra/) — see [`infra/README.md`](infra/README.md). There is **no
-CI/CD yet**; deploys run locally. The planned automation lives in the README
+[`infra/`](infra/) — see [`infra/README.md`](infra/README.md). CI only
+checks PRs; deploys run locally. The planned automation lives in the README
 [roadmap](README.md#roadmap).
 
 ## Conventions
