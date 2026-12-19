@@ -38,3 +38,4 @@ high infra/**
 low  **/README.md
 low  ARCHITECTURE.md
 low  docs/worklog/**
+low  docs/architecture/**

@@ -1,0 +1,24 @@
+# What runs, what keeps data, and where each lives.
+...@style
+direction: down
+
+visitor: "League member" {class: person}
+maintainer: "Maintainer" {class: person}
+local: "Local" {
+  class: group
+  admin: "Admin\ndev only" {class: service}
+  data: "League data\nfive JSON files" {class: store}
+  build: "Site build\nblanks private fields" {class: service}
+  admin -> data: "reads, writes"
+  data -> build: "read by"
+}
+aws: "AWS" {
+  class: group
+  cdn: "CloudFront" {class: service}
+  bucket: "Built site\nprivate S3 bucket" {class: store}
+  cdn -> bucket: reads
+}
+
+visitor -> aws.cdn: HTTPS
+maintainer -> local.admin: "edits"
+local.build -> aws.bucket: "npm run deploy"

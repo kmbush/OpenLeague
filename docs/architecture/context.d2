@@ -1,0 +1,14 @@
+# The project, who uses it, and what it depends on outside itself.
+...@style
+direction: right
+
+maintainer: "Maintainer" {class: person}
+visitor: "League member" {class: person}
+project: "OpenLeague\nleague history site" {class: service}
+data: "Private league data\nnever in this repo" {class: external}
+fonts: "Google Fonts" {class: external}
+
+maintainer -> project: "edits, deploys"
+visitor -> project: "browses history"
+project -> data: "built from"
+project -> fonts: "loads type"

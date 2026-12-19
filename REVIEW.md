@@ -18,6 +18,7 @@ For people and AI reviewers. Review against the version on `main`, not the PR's 
 - Flag the kind of bug once and list every instance. Never repost a finding.
 - After round 2, review only the new diff. After round 3, stop and rethink the approach.
 - Every finding is fixed, or resolved with a reason.
+- A new app, data store or outside service with no change to `docs/architecture/` is Important.
 - One concern per PR. A refactor mixed with a feature, or drive-by formatting, is Important.
 
 ## Tests
@@ -35,3 +36,4 @@ Not reviewed line by line, and not counted by the size check (`scripts/ci/pr-siz
 this list: one glob per bullet, in backticks.
 
 - `docs/worklog/**`
+- `docs/architecture/*.svg`

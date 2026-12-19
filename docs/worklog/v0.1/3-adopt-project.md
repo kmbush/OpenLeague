@@ -4,7 +4,7 @@
 
 ## Next action
 
-The maintainer checks the risk paths and failure list, merges, then runs the repo settings script.
+None: merged in #4, and the repo settings are applied.
 
 ## Plan
 

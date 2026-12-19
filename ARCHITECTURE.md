@@ -9,6 +9,22 @@ derived from them at load time**. Nothing is hardcoded. The build stays fully
 static (deployable anywhere), while a dev-only admin layer lets you edit the JSON
 without touching a text editor.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/context-dark.svg">
+  <img alt="The maintainer edits and deploys OpenLeague, league members browse it. It is built from private league data that is never in this repo, and loads type from Google Fonts." src="docs/architecture/context.svg">
+</picture>
+
+The admin, the data and the build stay on the maintainer's computer. Only the built site, with its
+private fields blanked, goes to AWS:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture/containers-dark.svg">
+  <img alt="On the maintainer's computer, the admin reads and writes five JSON files, and the site build reads them and blanks private fields. npm run deploy puts the built site in a private S3 bucket, which league members reach through CloudFront." src="docs/architecture/containers.svg">
+</picture>
+
+Both are drawn from the `.d2` files in `docs/architecture/`. After changing one, run
+`scripts/ci/diagrams.sh render`; CI fails if a picture doesn't match its source.
+
 ## Data flow
 
 ```
