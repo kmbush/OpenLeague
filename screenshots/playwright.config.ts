@@ -7,7 +7,12 @@ export default defineConfig({
   outputDir: '../test-results',
   fullyParallel: true,
   workers: 4,
-  use: { baseURL: 'http://localhost:4173' },
+  use: {
+    baseURL: 'http://localhost:4173',
+    // Chromium turns subpixel text smoothing on and off between runs, which
+    // shows unchanged pages as changed.
+    launchOptions: { args: ['--disable-lcd-text'] },
+  },
   webServer: {
     command: 'npm run build && npx vite preview --port 4173 --strictPort',
     // CI points this at the base branch's checkout to capture the "before".
